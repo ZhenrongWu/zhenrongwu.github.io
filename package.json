@@ -67,6 +67,9 @@
     "xml2js": "^0.6.2"
   },
   "overrides": {
+    "@sonar/scan": {
+      "node-forge": "^1.4.4"
+    },
     "@typescript-eslint/typescript-estree": {
       "minimatch": "^11.0.1"
     }
