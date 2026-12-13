@@ -240,7 +240,7 @@ export const resumeData: ResumeData = {
       title: "半程馬拉松完賽",
       period: "2026.04",
       description: "2026 ZEPRO RUN 全國半程馬拉松－高雄場",
-      highlights: ["完成 21 公里組"],
+      highlights: ["半程馬拉松初體驗", "完成 21 公里組"],
     },
     {
       title: "去日本見前同事們",
@@ -264,7 +264,7 @@ export const resumeData: ResumeData = {
       title: "日月潭泳渡完賽",
       period: "2023.09",
       description: "第 41 屆日月潭國際萬人泳渡嘉年華",
-      highlights: ["橫渡日月潭，全程約 3,000 公尺"],
+      highlights: ["泳渡初體驗", "橫渡日月潭，全程約 3,000 公尺"],
     },
     {
       title: "單車環島",
