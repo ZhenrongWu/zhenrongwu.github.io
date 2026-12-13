@@ -34,3 +34,7 @@ Then("頁面主標題是 {string}", async ({ scene }, text: string) => {
 Then("畫面顯示 {string}", async ({ scene }, text: string) => {
   await expect(currentPage(scene).getByText(text).first()).toBeVisible();
 });
+
+Given("今天是 {string}", async ({ page }, date: string) => {
+  await page.clock.setFixedTime(new Date(`${date}T12:00:00+08:00`));
+});
