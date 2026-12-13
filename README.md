@@ -5,7 +5,7 @@
 - **前端**：React 19、TypeScript、React Router 7、Vite 8
 - **UI**：Bootstrap 5 / React Bootstrap、framer-motion、react-icons
 - **測試**：Vitest、Testing Library；驗收測試以 playwright-bdd 執行 `specs/truth/features`
-- **程式品質**：ESLint、Prettier
+- **程式品質**：ESLint、Prettier、SonarQube
 - **部署**：GitHub Actions、GitHub Pages
 
 ## 規格與驗收測試
@@ -16,6 +16,19 @@
 npm run build
 npm run test:bdd
 ```
+
+## SonarQube
+
+發 PR 與 push 到 `master` 時，`sonarqube.yml` 會啟動臨時的 SonarQube 掃描，有未解決的問題就失敗，問題列在執行紀錄裡。本機需要 Docker：
+
+```bash
+npm run sonar:up
+npm run sonar
+npm run sonar:down
+```
+
+- 每次掃描前都要執行 `sonar:up`，它會重建一個全新的伺服器
+- 掃描範圍在 `sonar-project.properties`，伺服器版本在 `sonar/compose.yaml`
 
 ## 多語言
 

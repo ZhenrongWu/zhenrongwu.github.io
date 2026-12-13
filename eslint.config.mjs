@@ -13,6 +13,7 @@ export default tseslint.config(
       "build-ssr",
       "dist",
       "coverage",
+      ".scannerwork",
       "node_modules",
       ".features-gen",
       "test-results",

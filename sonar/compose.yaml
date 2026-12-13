@@ -1,0 +1,9 @@
+name: portfolio-sonarqube
+services:
+  sonarqube:
+    image: sonarqube:26.12.0.136340-community@sha256:94ee8e7807f7eabc591eb00000a71d6d4e13327e631a3af0cd9b8abe2d3d6be6
+    ports:
+      - "127.0.0.1:9000:9000"
+    environment:
+      SONAR_TELEMETRY_ENABLE: "false"
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
