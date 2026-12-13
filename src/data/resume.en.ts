@@ -206,12 +206,11 @@ export const resumeDataEn: ResumeData = {
   ],
   achievements: [
     {
-      title: "Finished a Half Marathon",
+      title: "2026 ZEPRO RUN Kaohsiung",
       period: "2026.04",
-      description: "2026 ZEPRO RUN National Half Marathon, Kaohsiung",
+      description: "Completed the 21 km race of the national half marathon series",
       highlights: [
         "My first half marathon",
-        "Completed the 21 km race",
         "Pushed through fatigue to the finish line",
         "Stayed focused on my own pace",
       ],
@@ -239,12 +238,11 @@ export const resumeDataEn: ResumeData = {
       ],
     },
     {
-      title: "Swam Across Sun Moon Lake",
+      title: "41st Sun Moon Lake Swimming Carnival",
       period: "2023.09",
-      description: "The 41st Sun Moon Lake International Swimming Carnival",
+      description: "Swam about 3,000 m across Sun Moon Lake at the international event",
       highlights: [
         "My first open-water swim event",
-        "Crossed the lake, a distance of about 3,000 m",
         "Dared to try something I had never done",
         "Enjoyed sharing the experience with friends",
       ],
