@@ -89,13 +89,13 @@ export const MESSAGES: Record<Locale, Messages> = {
       title: { plain: "關於", accent: "我" },
       introTitle: "專業簡介",
       intro:
-        "大家好，我來自台灣，目前是一位軟體設計師，主要使用 Unity 開發無人機模擬器與 VR 版本。也做過遊戲、網頁應用程式與企業系統，致力於帶給使用者良好的體驗。",
+        "大家好，我來自台灣，目前是一位軟體設計師。專注於軟體架構設計，善用合適的工具解決問題，開發經驗橫跨無人機模擬器、遊戲、網頁與企業系統。",
       experience: {
         beforeYears: "擁有",
         years: (count) => `${toChineseNumber(count)}年以上`,
         betweenYears: "的軟體開發經驗，以及",
         teaching: "半年",
-        afterTeaching: "程式教學經驗。專長涵蓋模擬器與 VR 應用、遊戲開發，以及網頁前端技術。",
+        afterTeaching: "程式教學經驗。",
       },
       skills: "接觸過的專業技能",
       tools: "使用過的工具",
@@ -155,14 +155,13 @@ export const MESSAGES: Record<Locale, Messages> = {
       title: { plain: "About ", accent: "Me" },
       introTitle: "Professional summary",
       intro:
-        "Hello! I'm a software designer from Taiwan, currently building a drone simulator and its VR version with Unity. I've also worked on games, web applications and enterprise systems, and I'm dedicated to giving users a great experience.",
+        "Hello! I'm a software designer from Taiwan. I focus on software architecture and on choosing the right tools for each problem, with experience spanning drone simulators, games, web applications and enterprise systems.",
       experience: {
         beforeYears: "I have",
         years: (count) => `${count}+ years`,
         betweenYears: "of software development experience and",
         teaching: "6 months",
-        afterTeaching:
-          "of experience teaching programming. My expertise covers simulators and VR applications, game development and front-end web technologies.",
+        afterTeaching: "of experience teaching programming.",
       },
       skills: "Skills I've worked with",
       tools: "Tools I've used",
