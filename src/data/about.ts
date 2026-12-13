@@ -87,7 +87,7 @@ export const skills: IconItem[] = [
 export const tools: IconItem[] = [
   { name: "Cursor", icon: CursorIcon, color: "#1D9BF0" },
   { name: "VS Code", icon: VSCodeIcon, color: "#007ACC" },
-  { name: "Jetbrain Rider", icon: SiRider, color: "#000000" },
+  { name: "JetBrains Rider", icon: SiRider, color: "#000000" },
   { name: "Postman", icon: SiPostman, color: "#FF6C37" },
   { name: "Docker", icon: SiDocker, color: "#2496ED" },
   { name: "Unity3D", icon: FaUnity, color: "#000000" },
@@ -104,8 +104,10 @@ export const tools: IconItem[] = [
   { name: "Notion", icon: SiNotion, color: "#000000" },
   { name: "Trello", icon: FaTrello, color: "#0079BF" },
 ];
-export const hobbies: IconItem[] = [
-  { name: "看動漫", icon: FaFilm, color: "#FF6B6B" },
-  { name: "健身", icon: FaDumbbell, color: "#4CAF50" },
-  { name: "閱讀", icon: FaBook, color: "#FF9800" },
+export type HobbyId = "anime" | "fitness" | "reading";
+
+export const hobbies: (Omit<IconItem, "name"> & { id: HobbyId })[] = [
+  { id: "anime", icon: FaFilm, color: "#FF6B6B" },
+  { id: "fitness", icon: FaDumbbell, color: "#4CAF50" },
+  { id: "reading", icon: FaBook, color: "#FF9800" },
 ];

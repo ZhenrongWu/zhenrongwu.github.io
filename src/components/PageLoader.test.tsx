@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, act } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import PageLoader from "./PageLoader";
 import { mockMatchMedia } from "../test/setup";
 
@@ -14,13 +15,13 @@ describe("PageLoader", () => {
 
   it("active=false 且未曾載入時不渲染任何東西", () => {
     mockMatchMedia(false);
-    const { container } = render(<PageLoader active={false} />);
+    const { container } = render(<PageLoader active={false} />, { wrapper: MemoryRouter });
     expect(container).toBeEmptyDOMElement();
   });
 
   it("載入中：以 status 宣告，進度隨時間上升且不超過模擬上限", () => {
     mockMatchMedia(false);
-    render(<PageLoader active />);
+    render(<PageLoader active />, { wrapper: MemoryRouter });
     expect(screen.getByRole("status")).toHaveTextContent("頁面載入中");
     const bar = screen.getByRole("progressbar");
     expect(bar).toHaveAttribute("aria-valuenow", "0");
@@ -41,7 +42,7 @@ describe("PageLoader", () => {
 
   it("載入完成：先顯示 100% 並停留，之後淡出並卸載", () => {
     mockMatchMedia(false);
-    const { rerender, container } = render(<PageLoader active />);
+    const { rerender, container } = render(<PageLoader active />, { wrapper: MemoryRouter });
     act(() => {
       vi.advanceTimersByTime(500);
     });
@@ -63,7 +64,7 @@ describe("PageLoader", () => {
 
   it("偏好減少動態：載入中不模擬進度，完成時立即消失", () => {
     mockMatchMedia(true);
-    const { rerender, container } = render(<PageLoader active />);
+    const { rerender, container } = render(<PageLoader active />, { wrapper: MemoryRouter });
     act(() => {
       vi.advanceTimersByTime(2000);
     });

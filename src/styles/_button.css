@@ -1,71 +1,61 @@
 .btn.btn-lavender {
-  background-color: var(--lavender-primary) !important;
-  border-color: var(--lavender-primary) !important;
-  color: #ffffff !important;
+  background-color: var(--lavender-primary);
+  border-color: var(--lavender-primary);
+  color: #ffffff;
   box-shadow: var(--card-shadow);
-  transition: var(--transition-base);
+  transition: var(--transition-colors);
 }
 
-.btn.btn-lavender:hover,
-.btn.btn-lavender:focus,
-.btn.btn-lavender:active {
-  background-color: var(--lavender-secondary) !important;
-  color: #ffffff !important;
-  border-color: var(--lavender-secondary) !important;
-  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
-}
-
-.btn-outline-lavender {
+.btn.btn-outline-lavender {
   background-color: transparent;
   border-color: var(--lavender-primary);
   color: var(--lavender-primary);
-  box-shadow: var(--card-shadow);
-  transition: var(--transition-base);
+  transition: var(--transition-colors);
 }
 
-.btn-outline-lavender:hover,
-.btn-outline-lavender:focus,
-.btn-outline-lavender:active {
+.btn.btn-lavender:active {
+  background-color: var(--lavender-secondary);
+  border-color: var(--lavender-secondary);
+}
+
+.btn.btn-outline-lavender:active {
   background-color: var(--lavender-primary);
   color: #ffffff;
-  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
 }
 
-.download-button {
-  position: relative;
-  overflow: hidden;
-  z-index: 1;
-  padding: 10px 25px;
+.btn.btn-lavender:focus-visible,
+.btn.btn-outline-lavender:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .btn.btn-lavender:hover {
+    background-color: var(--lavender-secondary);
+    border-color: var(--lavender-secondary);
+    box-shadow: var(--shadow-ring);
+  }
+
+  .btn.btn-outline-lavender:hover {
+    background-color: var(--lavender-primary);
+    color: #ffffff;
+    box-shadow: var(--shadow-ring);
+  }
+}
+
+.btn.download-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.875rem;
+  border-radius: 999px;
   font-size: 1.1em;
-  border-radius: 30px;
-  transition: all 0.3s ease;
-}
-
-.download-button:hover,
-.download-button:focus {
-  box-shadow: var(--shadow-md);
-  outline: none;
-}
-
-.download-button:focus {
-  box-shadow: var(--shadow-focus);
-}
-
-.download-button .button-background {
-  left: -100%;
-  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-  transform: none;
-  transition: 0.5s;
-}
-
-.download-button:hover .button-background {
-  left: 100%;
-  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .download-button,
-  .download-button .button-background {
+  .btn.btn-lavender,
+  .btn.btn-outline-lavender {
     transition: none;
   }
 }

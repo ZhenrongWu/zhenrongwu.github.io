@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { buildResumeHtml } from "./build-resume-html.ts";
 import { resumeData, type ResumeData } from "../src/data/resume.ts";
+import { resumeDataEn } from "../src/data/resume.en.ts";
 
 const emptyData: ResumeData = {
   personalInfo: {
@@ -27,6 +28,20 @@ describe("buildResumeHtml", () => {
     for (const competition of resumeData.competitions) expect(html).toContain(competition.name);
     for (const achievement of resumeData.achievements) expect(html).toContain(achievement.title);
     expect(html.match(/@font-face/g)).toHaveLength(3);
+  });
+
+  it("英文版使用英文的章節名稱與語言標示", () => {
+    const html = buildResumeHtml(resumeDataEn, "en");
+    expect(html).toContain('<html lang="en">');
+    expect(html).toContain("<title>Zhenrong Wu - Resume</title>");
+    for (const heading of [
+      "Work Experience",
+      "Education",
+      "Competitions",
+      "Personal Achievements",
+    ]) {
+      expect(html).toContain(`<h2>${heading}</h2>`);
+    }
   });
 
   it("跳脫 HTML 特殊字元", () => {

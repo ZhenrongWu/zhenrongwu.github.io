@@ -34,11 +34,11 @@ describe("Resume 下載履歷", () => {
   it("頁面標題列與按鈕列在列印時隱藏，履歷內容不隱藏", () => {
     renderResume();
     const heading = screen.getByRole("heading", { level: 1, name: "履歷" });
-    expect(heading.closest(".row")).toHaveClass("d-print-none");
-    expect(downloadLink().closest(".row")).toHaveClass("d-print-none");
+    expect(heading.closest(".d-print-none")).not.toBeNull();
+    expect(downloadLink().closest(".d-print-none")).not.toBeNull();
     const name = screen.getByRole("heading", { level: 2, name: resumeData.personalInfo.name });
     expect(name.closest(".d-print-none")).toBeNull();
-    expect(name.closest(".resume-content")).not.toBeNull();
+    expect(name.closest(".resume")).not.toBeNull();
   });
 
   it("履歷內容以真實文字呈現，可供列印與選取", () => {

@@ -1,31 +1,25 @@
-.timeline-section {
-  position: relative;
-}
-
 .timeline {
-  --timeline-offset: 35px;
+  --timeline-dot-size: 18px;
   --timeline-line-width: 3px;
-  --timeline-dot-size: 12px;
 
   position: relative;
-  padding-left: var(--timeline-offset);
+  padding-left: calc(var(--timeline-dot-size) + 1rem);
 }
 
 .timeline::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
+  top: 0.75rem;
+  bottom: 0;
+  left: calc((var(--timeline-dot-size) - var(--timeline-line-width)) / 2);
   width: var(--timeline-line-width);
-  background: var(--lavender-primary);
-  opacity: 0.4;
   border-radius: 2px;
+  background: #c2add6;
 }
 
 .timeline-item {
   position: relative;
-  margin-bottom: 40px;
+  margin-bottom: 1.75rem;
 }
 
 .timeline-item:last-child {
@@ -34,96 +28,86 @@
 
 .timeline-dot {
   position: absolute;
-  left: calc((var(--timeline-line-width) - var(--timeline-dot-size)) / 2 - var(--timeline-offset));
-  top: 5px;
+  top: 0.75rem;
+  left: calc(-1rem - var(--timeline-dot-size));
   width: var(--timeline-dot-size);
   height: var(--timeline-dot-size);
+  border: 3px solid var(--lavender-primary);
   border-radius: 50%;
-  background: var(--lavender-primary);
-  border: 3px solid #ffffff;
-  box-shadow: 0 0 0 3px var(--lavender-primary);
-  transition: var(--transition-base);
-}
-
-.timeline-item:hover .timeline-dot {
-  transform: scale(1.2);
-  box-shadow: 0 0 0 4px var(--lavender-primary);
+  background: radial-gradient(circle, var(--lavender-primary) 3px, #ffffff 3.5px);
+  translate: 0 -50%;
+  transition: var(--transition-colors);
 }
 
 .timeline-date {
-  font-size: 0.95em;
+  margin-bottom: 0.5rem;
   color: var(--lavender-primary);
-  margin-bottom: 8px;
+  font-size: 0.95rem;
   font-weight: 600;
+  line-height: 1.5rem;
   letter-spacing: 0.5px;
 }
 
-.timeline-content {
-  background: #ffffff;
-  padding: 20px;
+.timeline-content,
+.achievement-card {
+  padding: 1.25rem;
+  border: 1px solid var(--lavender-border);
   border-radius: var(--border-radius-sm);
-  box-shadow: var(--shadow-sm);
-  border: var(--border-lavender);
-  transition: var(--transition-base);
-  position: relative;
+  background-color: #ffffff;
 }
 
-.timeline-content:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-}
-
-.timeline-content h3 {
+.timeline-content h3,
+.achievement-card h3,
+.resume-item h3 {
+  margin-bottom: 0.5rem;
   color: var(--lavender-primary);
-  font-size: 1.2em;
-  margin-bottom: 8px;
+  font-size: 1.2rem;
   font-weight: 600;
 }
 
-.timeline-content h4 {
-  font-size: 1em;
+.timeline-content h4,
+.resume-item h4 {
+  margin-bottom: 0.5rem;
   color: var(--text-secondary);
-  margin-bottom: 12px;
+  font-size: 1rem;
   font-weight: 500;
+  line-height: 1.5;
 }
 
-.timeline-content p {
-  margin-bottom: 12px;
-  line-height: 1.6;
+.timeline-content p,
+.achievement-card p:not(.timeline-date) {
+  margin-bottom: 0.5rem;
   color: var(--text-primary);
+  line-height: 1.6;
 }
 
-.timeline-content ul {
-  padding-left: 20px;
+.timeline-content ul,
+.achievement-card ul {
   margin-bottom: 0;
+  padding-left: 1.25rem;
 }
 
-.timeline-content li {
-  margin-bottom: 8px;
+.timeline-content li,
+.achievement-card li {
+  margin-bottom: 0.375rem;
   color: var(--text-primary);
   line-height: 1.5;
 }
 
-.timeline-content li:last-child {
+.timeline-content > :last-child,
+.timeline-content li:last-child,
+.achievement-card li:last-child {
   margin-bottom: 0;
 }
 
-@media (max-width: 768px) {
-  .timeline {
-    --timeline-offset: 25px;
-    --timeline-dot-size: 10px;
-  }
+.timeline-content li::marker,
+.achievement-card li::marker {
+  color: var(--lavender-primary);
+}
 
-  .timeline-dot {
-    border-width: 2px;
-    box-shadow: 0 0 0 2px var(--lavender-primary);
-  }
-
-  .timeline-content {
-    padding: 15px;
-  }
-
-  .timeline-item {
-    margin-bottom: 30px;
+@media (hover: hover) {
+  .timeline-item:hover .timeline-dot {
+    border-color: var(--lavender-dark);
+    box-shadow: var(--shadow-ring);
   }
 }

@@ -2,22 +2,18 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { routes, type RouteConfig } from "../src/data/routes.ts";
+import { DEFAULT_LOCALE, HTML_LANG, localeOfPath, pathWithoutLocale } from "../src/data/locale.ts";
 import {
-  DEFAULT_DESCRIPTION,
-  NOT_FOUND_TITLE,
+  NOT_FOUND_TITLES,
   STATIC_SEO_ATTR,
-  canonicalUrl,
   fullTitle,
+  headTags,
+  type HeadTag,
+  type PageHead,
 } from "../src/data/seo.ts";
 import { homeStructuredData } from "../src/data/structuredData.ts";
 
-type HeadMeta = {
-  title?: string;
-  description: string;
-  pathname?: string;
-  noIndex?: boolean;
-  structuredData?: object;
-};
+type HeadMeta = PageHead & { pathname: string; structuredData?: object };
 
 export type RenderPage = (url: string) => Promise<string>;
 
@@ -33,48 +29,51 @@ const escapeAttr = (value: string): string =>
 const escapeJson = (value: object): string =>
   JSON.stringify(value).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
 
-const meta = (key: "name" | "property", value: string, content: string): string =>
-  `    <meta ${key}="${value}" content="${escapeAttr(content)}" ${STATIC_SEO_ATTR} />`;
+const renderTag = ({ tag, attrs }: HeadTag): string => {
+  const rendered = Object.entries(attrs).map(
+    ([name, value]) => `${name.toLowerCase()}="${escapeAttr(value)}"`
+  );
+  return `    <${tag} ${rendered.join(" ")} ${STATIC_SEO_ATTR} />`;
+};
+
+const replaceOnce = (
+  html: string,
+  pattern: RegExp,
+  replacement: string,
+  missing: string
+): string => {
+  if (!pattern.test(html)) throw new Error(missing);
+  return html.replace(pattern, () => replacement);
+};
 
 export function applyRouteHead(html: string, route: HeadMeta): string {
-  const title = fullTitle(route.title);
-  const canonical = canonicalUrl(route.pathname ?? "/");
-
-  if (!/<title>[\s\S]*?<\/title>/.test(html)) {
-    throw new Error("index.html 找不到 <title>，無法注入路由 SEO 標籤");
-  }
-  let output = html.replace(
-    /<title>[\s\S]*?<\/title>/,
-    `<title ${STATIC_SEO_ATTR}>${escapeAttr(title)}</title>`
+  const { pathname, structuredData, ...page } = route;
+  let output = replaceOnce(
+    html,
+    /<html lang="[^"]*"/,
+    `<html lang="${HTML_LANG[localeOfPath(pathname)]}"`,
+    "index.html 找不到 <html lang>，無法標示頁面語言"
   );
-
-  if (route.noIndex) {
-    const robots = /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/;
-    if (!robots.test(output)) {
-      throw new Error("index.html 找不到 robots meta，無法標記 404 為 noindex");
-    }
-    output = output.replace(
-      robots,
-      `<meta name="robots" content="noindex, follow" ${STATIC_SEO_ATTR} />`
+  output = replaceOnce(
+    output,
+    /<title>[\s\S]*?<\/title>/,
+    `<title ${STATIC_SEO_ATTR}>${escapeAttr(fullTitle(page.title))}</title>`,
+    "index.html 找不到 <title>，無法注入路由 SEO 標籤"
+  );
+  if (page.noIndex) {
+    output = replaceOnce(
+      output,
+      /\s*<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/,
+      "",
+      "index.html 找不到 robots meta，無法標記 404 為 noindex"
     );
   }
 
-  const tags = [
-    meta("name", "description", route.description),
-    ...(route.noIndex
-      ? []
-      : [`    <link rel="canonical" href="${canonical}" ${STATIC_SEO_ATTR} />`]),
-    meta("property", "og:title", title),
-    meta("property", "og:description", route.description),
-    ...(route.noIndex ? [] : [meta("property", "og:url", canonical)]),
-    meta("name", "twitter:title", title),
-    meta("name", "twitter:description", route.description),
-    ...(route.structuredData
-      ? [`    <script type="application/ld+json">${escapeJson(route.structuredData)}</script>`]
-      : []),
-  ];
-
-  return output.replace(/\s*<\/head>/, `\n${tags.join("\n")}\n  </head>`);
+  const tags = headTags(pathname, page).map(renderTag);
+  if (structuredData) {
+    tags.push(`    <script type="application/ld+json">${escapeJson(structuredData)}</script>`);
+  }
+  return output.replace(/\s*<\/head>/, () => `\n${tags.join("\n")}\n  </head>`);
 }
 
 export const stripHoistables = (markup: string): string => markup.replace(LEADING_HOISTABLES, "");
@@ -109,19 +108,20 @@ export async function createSpaFallback(
   };
 
   const notFoundHead = applyRouteHead(shell, {
-    title: NOT_FOUND_TITLE,
-    description: DEFAULT_DESCRIPTION,
+    pathname: NOT_FOUND_PATH,
+    title: NOT_FOUND_TITLES[DEFAULT_LOCALE],
     noIndex: true,
   });
   write("404.html", applyRouteBody(notFoundHead, await render(NOT_FOUND_PATH)));
 
   for (const route of routeList) {
-    const file = route.url === "/" ? "index.html" : `${route.url.replace(/^\//, "")}.html`;
+    const isHome = pathWithoutLocale(route.url) === "/";
+    const file = isHome ? `${route.url.slice(1)}index.html` : `${route.url.slice(1)}.html`;
     const head = applyRouteHead(shell, {
       title: route.title,
       description: route.description,
       pathname: route.url,
-      structuredData: route.url === "/" ? homeStructuredData() : undefined,
+      structuredData: isHome ? homeStructuredData(route.locale) : undefined,
     });
     write(file, applyRouteBody(head, await render(route.url)));
   }

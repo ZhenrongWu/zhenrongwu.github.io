@@ -1,148 +1,100 @@
-.resume-title {
-  color: var(--lavender-primary);
-  font-size: 1.6em;
-  margin-bottom: 25px;
-  padding-bottom: 12px;
-  border-bottom: var(--border-lavender);
-  font-weight: 600;
-}
-
-.resume-item {
-  margin-bottom: 30px;
-}
-
-.resume-item h3 {
-  color: var(--lavender-primary);
-  font-size: 1.2em;
-  margin-bottom: 8px;
-  font-weight: 600;
-}
-
-.resume-item h4 {
-  font-size: 1em;
-  color: var(--text-secondary);
-  margin-bottom: 12px;
-  font-weight: 500;
-}
-
-.resume-date {
-  font-size: 0.95em;
-  color: var(--lavender-primary);
-  font-weight: 500;
-}
-
 .resume {
-  background: #ffffff;
-  padding: 30px;
-  border-radius: var(--border-radius-lg);
-  box-shadow: var(--shadow-sm);
-  margin: 0 auto;
-  max-width: 1200px;
+  overflow-wrap: break-word;
+}
+
+html:lang(en) .resume {
+  word-break: keep-all;
 }
 
 .resume-header {
+  margin-bottom: 3rem;
+  padding: 1.5rem;
+  border-radius: var(--border-radius-md);
+  background-color: var(--lavender-light);
   text-align: center;
-  margin-bottom: 40px;
 }
 
 .heading-name {
+  margin-bottom: 0.25rem;
   color: var(--lavender-primary);
-  font-size: 2.5em;
-  margin-bottom: 15px;
+  font-size: clamp(2rem, 5vw, 2.5rem);
   font-weight: 700;
 }
 
+.heading-title {
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
 .heading-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
   color: var(--text-secondary);
-  font-size: 1.1em;
-  line-height: 1.6;
+  list-style: none;
 }
 
-.meta-item {
-  margin-bottom: 8px;
-}
-
-.contact-link {
+.resume-title {
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: var(--border-lavender);
   color: var(--lavender-primary);
-  text-decoration: none;
-  transition: var(--transition-base);
+  font-size: 1.6rem;
+  font-weight: 600;
 }
 
-.contact-link:hover {
-  color: var(--lavender-secondary);
+.resume-section {
+  margin-bottom: 3rem;
 }
 
+.resume > .resume-section:last-child {
+  margin-bottom: 0;
+}
+
+.resume-date {
+  margin: 0;
+  color: var(--lavender-primary);
+  font-size: 0.95em;
+  font-weight: 500;
+}
+
+.contact-link,
 .competition-link {
   color: var(--lavender-primary);
   text-decoration: none;
-  border-bottom: 2px solid transparent;
+  background: linear-gradient(currentcolor, currentcolor) left bottom / 0 1px no-repeat;
   transition:
-    color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.competition-link:hover,
-.competition-link:focus-visible {
-  color: var(--lavender-secondary);
-  border-bottom-color: var(--lavender-secondary);
+    color 0.3s var(--ease-soft),
+    background-size 0.3s var(--ease-soft);
 }
 
 .competition-link:visited {
   color: #7a46b3;
 }
 
-.button-background {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(255, 255, 255, 0.1);
-  transform: translateX(-100%);
-  transition: var(--transition-transform);
-  z-index: -1;
-}
-
-.download-button:hover .button-background {
-  transform: translateX(0);
-}
-
-.resume-content {
-  background-color: #ffffff;
-  padding: 1px;
-  max-width: 100%;
-}
-
-.resume-left,
-.resume-right {
-  padding: 0 20px;
-}
-
-.resume-section {
-  margin-bottom: 40px;
-}
-
-.resume-section:last-child {
-  margin-bottom: 0;
-}
-
-@media (max-width: 768px) {
-  .resume {
-    padding: 20px;
+@media (hover: hover) {
+  .contact-link:hover,
+  .competition-link:hover {
+    color: var(--lavender-secondary);
+    background-size: 100% 1px;
   }
+}
 
-  .resume-left,
-  .resume-right {
-    padding: 0 10px;
-  }
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem;
+}
 
-  .heading-name {
-    font-size: 2em;
-  }
-
-  .resume-title {
-    font-size: 1.4em;
-    margin-bottom: 20px;
+@media (prefers-reduced-motion: reduce) {
+  .contact-link,
+  .competition-link {
+    transition: none;
   }
 }
 

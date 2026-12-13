@@ -1,12 +1,19 @@
-import { useState, useRef, useEffect, type KeyboardEvent } from "react";
+import { useState, useRef, useEffect, type KeyboardEvent, type MouseEvent } from "react";
 import { Row, Col, Card } from "react-bootstrap";
 import { motion } from "framer-motion";
+import PageTitle from "../components/PageTitle";
 import Seo from "../components/Seo";
 import { seoFor } from "../data/routes";
 import LazyImage from "../components/LazyImage";
-import { projects, type Project } from "../data/projects";
+import { projectsByLocale } from "../data/localizedProjects";
+import type { Project } from "../data/projects";
+import { useLocale, useMessages } from "../hooks/useLocale";
+
+const STAGGER_SECONDS = 0.08;
+const MAX_STAGGER_SECONDS = 0.4;
 
 const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
+  const { portfolio } = useMessages();
   const [isFlipped, setIsFlipped] = useState(false);
   const frontCardRef = useRef<HTMLDivElement>(null);
   const backButtonRef = useRef<HTMLButtonElement>(null);
@@ -16,20 +23,25 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
     if (focusedFlipRef.current === isFlipped) return;
     focusedFlipRef.current = isFlipped;
     const target = isFlipped ? backButtonRef.current : frontCardRef.current;
-    target?.focus();
+    target?.focus({ preventScroll: true });
   }, [isFlipped]);
 
   const flipToBack = () => setIsFlipped(true);
   const flipToFront = () => setIsFlipped(false);
-  const handleFrontKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
+  const handleFrontKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
       flipToBack();
     }
   };
-  const handleBackKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === "Escape") {
-      e.preventDefault();
+  const handleBackClick = (event: MouseEvent<HTMLElement>) => {
+    const isLink = (event.target as Element).closest("a") !== null;
+    const isSelectingText = window.getSelection()?.toString() !== "";
+    if (!isLink && !isSelectingText) flipToFront();
+  };
+  const handleBackKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
       flipToFront();
     }
   };
@@ -38,150 +50,117 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="project-card-wrapper mb-4"
+      transition={{ duration: 0.5, delay: Math.min(index * STAGGER_SECONDS, MAX_STAGGER_SECONDS) }}
+      className="project-card-wrapper"
     >
       <motion.div
-        className="project-card-container position-relative"
+        className="project-card-container"
         animate={{ rotateY: isFlipped ? 180 : 0 }}
         transition={{ duration: 0.5, type: "spring", damping: 15 }}
       >
-        <motion.div
-          className="project-card-face position-absolute w-100 h-100"
-          aria-hidden={isFlipped}
-          inert={isFlipped || undefined}
-        >
-          <motion.div className="project-card-border h-100">
+        <div className="project-card-face" aria-hidden={isFlipped} inert={isFlipped || undefined}>
+          <div className="project-card-border hover-card">
             <Card
               ref={frontCardRef}
-              className="project-card-card h-100 border-0 shadow-sm"
+              className="project-card-card"
               role="button"
               tabIndex={0}
               aria-expanded={isFlipped}
-              aria-label={`查看 ${project.title} 詳細資料`}
+              aria-label={portfolio.viewDetailsOf(project.title)}
               onClick={flipToBack}
               onKeyDown={handleFrontKeyDown}
             >
-              <div className="project-card-img-container position-relative overflow-hidden">
-                <LazyImage
-                  src={project.image.src}
-                  alt={project.title}
-                  width={project.image.width}
-                  height={project.image.height}
-                  wrapperClassName="h-100"
-                  className="card-img-top h-100 w-100 object-fit-cover"
-                />
-              </div>
-              <Card.Body className="p-4 d-flex flex-column text-center">
-                <Card.Title className="fw-bold mb-2">{project.title}</Card.Title>
-                <Card.Text className="text-muted small mb-3">{project.category}</Card.Text>
-
-                <div className="mt-auto">
-                  <button
-                    type="button"
-                    className="btn btn-sm btn-outline-lavender project-card-button"
-                    tabIndex={-1}
-                    aria-hidden="true"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      flipToBack();
-                    }}
-                  >
-                    查看詳細資料
-                  </button>
-                </div>
+              <LazyImage
+                src={project.image.src}
+                alt={project.title}
+                width={project.image.width}
+                height={project.image.height}
+                wrapperClassName="project-card-img-container"
+              />
+              <Card.Body className="project-card-body">
+                <Card.Title className="fw-bold mb-1">{project.title}</Card.Title>
+                <Card.Text className="text-muted small mb-0">{project.category}</Card.Text>
+                <span className="btn btn-sm btn-outline-lavender project-card-button mt-auto">
+                  {portfolio.viewDetails}
+                </span>
               </Card.Body>
             </Card>
-          </motion.div>
-        </motion.div>
-        <motion.div
-          className="project-card-face project-card-face-back position-absolute w-100 h-100"
+          </div>
+        </div>
+        <div
+          className="project-card-face project-card-face-back"
           aria-hidden={!isFlipped}
           inert={!isFlipped || undefined}
         >
-          <motion.div className="project-card-border h-100">
+          <div className="project-card-border hover-card">
             <Card
-              className="project-card-card project-card-card-back h-100 border-0 shadow-sm"
-              onClick={flipToFront}
+              className="project-card-card project-card-card-back"
+              onClick={handleBackClick}
               onKeyDown={handleBackKeyDown}
             >
-              <Card.Body className="d-flex flex-column h-100 p-4">
-                <div className="text-center mb-3 pt-2">
-                  <h2 className="h4 text-lavender fw-bold mb-1">{project.title}</h2>
-                  <p className="project-card-category text-muted small mb-0">{project.category}</p>
-                </div>
+              <Card.Body className="project-card-body">
+                <h2 className="h5 text-lavender fw-bold mb-1">{project.title}</h2>
+                <p className="text-muted small mb-0">{project.category}</p>
 
-                <div className="card-back-content my-3">
-                  <p className="project-card-description mb-4">{project.description}</p>
-
-                  <h3 className="h6 mb-2 fw-bold text-lavender">使用技術：</h3>
-                  <div className="mb-4">
-                    {project.tags.map((tag: string, tagIndex: number) => (
-                      <span key={tagIndex} className="project-card-tag">
+                <div className="card-back-content">
+                  <p className="project-card-description">{project.description}</p>
+                  <h3 className="h6 mb-2 fw-bold text-lavender">{portfolio.technologies}</h3>
+                  <div className="project-card-tags">
+                    {project.tags.map((tag) => (
+                      <span key={tag} className="project-card-tag">
                         {tag}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <div className="mt-auto text-center pb-0.5">
-                  <p className="text-muted small mb-3">完成日期：{project.date}</p>
-                  <div className="d-flex justify-content-center gap-2">
-                    {project.url && (
-                      <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-sm btn-lavender project-card-button"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        查看作品
-                      </a>
-                    )}
-                    <button
-                      ref={backButtonRef}
-                      type="button"
-                      className="btn btn-sm btn-outline-lavender project-card-button"
-                      aria-label={`返回 ${project.title} 卡片正面`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        flipToFront();
-                      }}
+                <p className="text-muted small mb-2">{portfolio.completedOn(project.date)}</p>
+                <div className="d-flex justify-content-center gap-2">
+                  {project.url && (
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-sm btn-lavender project-card-button"
                     >
-                      返回
-                    </button>
-                  </div>
+                      {portfolio.visit}
+                    </a>
+                  )}
+                  <button
+                    ref={backButtonRef}
+                    type="button"
+                    className="btn btn-sm btn-outline-lavender project-card-button"
+                    aria-label={portfolio.backOf(project.title)}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      flipToFront();
+                    }}
+                  >
+                    {portfolio.back}
+                  </button>
                 </div>
               </Card.Body>
             </Card>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </motion.div>
     </motion.div>
   );
 };
 
 const Portfolio = () => {
-  const sortedProjects = [...projects].sort((a, b) => b.id - a.id);
+  const locale = useLocale();
+  const { portfolio } = useMessages();
 
   return (
     <div className="py-5">
-      <Seo {...seoFor("/portfolio")} />
-      <Row className="mb-5">
-        <Col className="text-center">
-          <div className="position-relative d-inline-block mb-4">
-            <span className="title-underline bg-lavender position-absolute"></span>
-            <h1 className="display-4 fw-bold">
-              作品<span className="text-lavender">集</span>
-            </h1>
-          </div>
-          <p className="lead text-muted">
-            以下是我的部分作品，涵蓋了遊戲開發、網頁設計和應用程式開發等領域。
-          </p>
-        </Col>
-      </Row>
-      <Row>
-        {sortedProjects.map((project, index) => (
+      <Seo {...seoFor("/portfolio", locale)} />
+      <div className="text-center mb-5">
+        <PageTitle {...portfolio.title} />
+        <p className="lead text-muted mb-0">{portfolio.lead}</p>
+      </div>
+      <Row className="g-4">
+        {projectsByLocale[locale].map((project, index) => (
           <Col lg={4} md={6} key={project.id}>
             <ProjectCard project={project} index={index} />
           </Col>

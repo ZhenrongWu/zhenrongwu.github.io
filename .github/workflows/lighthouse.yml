@@ -27,6 +27,8 @@ jobs:
             https://zhenrongwu.github.io/about
             https://zhenrongwu.github.io/portfolio
             https://zhenrongwu.github.io/resume
+            https://zhenrongwu.github.io/en/
+            https://zhenrongwu.github.io/en/resume
           configPath: ./lighthouserc.json
           uploadArtifacts: false
 

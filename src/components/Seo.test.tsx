@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Seo from "./Seo";
-import { SITE_NAME, SITE_URL, DEFAULT_DESCRIPTION } from "../data/seo";
+import { SITE_NAME, SITE_URL, DEFAULT_DESCRIPTIONS } from "../data/seo";
 
 type SeoProps = Parameters<typeof Seo>[0];
 
@@ -19,7 +19,7 @@ describe("Seo", () => {
   it("首頁使用站名作為標題與預設描述", () => {
     renderAt("/", {});
     expect(document.title).toBe(SITE_NAME);
-    expect(meta('meta[name="description"]')).toBe(DEFAULT_DESCRIPTION);
+    expect(meta('meta[name="description"]')).toBe(DEFAULT_DESCRIPTIONS.zh);
     expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute(
       "href",
       `${SITE_URL}/`
@@ -34,6 +34,20 @@ describe("Seo", () => {
     expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute(
       "href",
       `${SITE_URL}/about`
+    );
+  });
+
+  it("依網址標示頁面語言與各語言版本", () => {
+    renderAt("/en/about", { title: "About" });
+    expect(document.documentElement.lang).toBe("en");
+    expect(meta('meta[name="description"]')).toBe(DEFAULT_DESCRIPTIONS.en);
+    const links = [...document.head.querySelectorAll('link[rel="alternate"]')];
+    expect(links.map((link) => [link.getAttribute("hreflang"), link.getAttribute("href")])).toEqual(
+      [
+        ["zh-Hant", `${SITE_URL}/about`],
+        ["en", `${SITE_URL}/en/about`],
+        ["x-default", `${SITE_URL}/about`],
+      ]
     );
   });
 

@@ -1,6 +1,7 @@
 @charset "UTF-8";
 
 @import "_theme-fix.css";
+@import "_interactions.css";
 @import "_nav.css";
 @import "_footer.css";
 @import "_home.css";
@@ -37,7 +38,10 @@
 :root {
   --bs-font-sans-serif: "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
   --navbar-height: 64px;
-  --footer-height: 80px;
+  --content-width: 1200px;
+  --site-gutter: 1rem;
+  --float-inset: 1rem;
+  --float-size: 2.75rem;
 
   --lavender-primary: #663399;
   --lavender-secondary: #4b0082;
@@ -49,23 +53,39 @@
   --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
   --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.1);
-  --shadow-hover: 0 6px 12px rgba(0, 0, 0, 0.15);
-  --shadow-focus: 0 0 0 3px rgba(102, 51, 153, 0.4);
+  --shadow-glow: 0 0 14px 3px rgba(102, 51, 153, 0.18);
+  --shadow-ring: 0 0 0 4px rgba(102, 51, 153, 0.16);
+  --focus-ring: var(--lavender-dark);
   --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 
+  --lavender-border: rgba(102, 51, 153, 0.18);
+  --lavender-border-strong: rgba(102, 51, 153, 0.6);
   --border-lavender: 1px solid rgba(102, 51, 153, 0.1);
   --border-radius-sm: 0.5rem;
   --border-radius-md: 0.75rem;
   --border-radius-lg: 1rem;
 
   --card-back-gradient: linear-gradient(135deg, #f5f7ff 0%, #eef1ff 100%);
-  --hover-gradient: linear-gradient(45deg, #7a46b3, var(--lavender-primary));
 
   --text-primary: #444;
   --text-secondary: #666;
 
-  --transition-base: all 0.3s ease;
-  --transition-transform: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-colors:
+    color 0.3s var(--ease-soft), background-color 0.3s var(--ease-soft),
+    border-color 0.3s var(--ease-soft), box-shadow 0.3s var(--ease-soft);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --site-gutter: 1.5rem;
+    --float-inset: 1.5rem;
+  }
+}
+
+.site-container {
+  max-width: calc(var(--content-width) + 2 * var(--site-gutter));
+  padding-inline: var(--site-gutter);
 }
 
 .layout-wrapper {
@@ -76,23 +96,11 @@
 
 .main-content {
   flex: 1 0 auto;
-  width: 100%;
-  position: relative;
-  overflow-x: hidden;
-  padding-top: var(--navbar-height);
-  min-height: calc(100vh - var(--navbar-height) - var(--footer-height));
   display: flex;
   align-items: center;
-  justify-content: center;
-}
-
-.main-content .container {
   width: 100%;
-  max-width: 100%;
-}
-
-.bg-lavender-light {
-  background-color: var(--lavender-light);
+  padding-top: var(--navbar-height);
+  overflow-x: clip;
 }
 
 .bg-lavender,
@@ -102,10 +110,6 @@
   background-image: var(--lavender-gradient);
 }
 
-.bg-lavender-dark {
-  background-color: var(--lavender-secondary);
-}
-
 .text-lavender {
   color: var(--lavender-primary);
   text-shadow: var(--lavender-text-shadow);
@@ -113,75 +117,31 @@
 
 .text-lavender-dark {
   color: var(--lavender-dark);
+  text-shadow: var(--lavender-text-shadow);
 }
 
-.card,
-.card:hover {
-  border: none !important;
-  transform: none !important;
-  transition: none !important;
+.page-title {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 1.5rem;
 }
 
-.card-img,
-.card-img-top,
-.card-img-bottom {
-  transition: none !important;
-  transform: none !important;
+.page-title h1 {
+  margin: 0;
 }
 
-@media (max-width: 768px) {
-  .main-content {
-    overflow-y: visible;
-  }
+.page-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 8px;
+  background-image: var(--lavender-gradient);
+  opacity: 0.5;
 }
 
-@media (max-width: 576px) {
-  .navbar-lavender .nav-link:after {
-    display: none !important;
-  }
-
-  .navbar-lavender .nav-link:hover,
-  .navbar-lavender .nav-link:focus {
-    color: rgba(255, 255, 255, 0.8);
-  }
-
-  .btn,
-  a.btn {
-    -webkit-tap-highlight-color: transparent !important;
-    -webkit-touch-callout: none !important;
-    outline: none !important;
-  }
-
-  .btn:focus,
-  .btn:active,
-  a.btn:focus,
-  a.btn:active {
-    outline: none !important;
-    box-shadow: none !important;
-    -webkit-appearance: none !important;
-    -moz-appearance: none !important;
-    appearance: none !important;
-  }
-
-  .btn-lavender:focus,
-  .btn-lavender:active {
-    background-color: var(--lavender-primary) !important;
-    color: #ffffff !important;
-  }
-
-  .btn-outline-lavender:focus,
-  .btn-outline-lavender:active {
-    color: var(--lavender-primary) !important;
-    background-color: transparent !important;
-  }
-
-  * {
-    -webkit-tap-highlight-color: transparent !important;
-  }
-}
-
-.text-justify {
-  text-align: justify;
-  text-justify: inter-word;
-  hyphens: auto;
+html {
+  -webkit-tap-highlight-color: transparent;
 }

@@ -3,7 +3,7 @@
 | 類別     | 選用                                                     | 用途                                                                                             |
 | -------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | 語言     | TypeScript 6                                             | 前端程式、建置腳本、驗收測試                                                                     |
-| 前端框架 | React 19、React Router 7                                 | 單頁應用程式，路由為 `/`、`/about`、`/portfolio`、`/resume`                                      |
+| 前端框架 | React 19、React Router 7                                 | 單頁應用程式，路由為 `/`、`/about`、`/portfolio`、`/resume`，英文版在 `/en/` 底下                |
 | UI       | Bootstrap 5、React Bootstrap、framer-motion、react-icons | 版面、動畫、圖示                                                                                 |
 | 建置     | Vite 8                                                   | 打包；建置時注入 CSP、Cloudflare Web Analytics；SSR 建置 `src/entry-server.tsx` 預先產生各頁內容 |
 | 建置腳本 | Node 24（直接執行 `.ts`）                                | sitemap、各路由 HTML、作品資料 `projects.json`、字型子集、履歷 PDF、分享預覽圖                   |

@@ -52,9 +52,14 @@ jobs:
           grep -q '<link rel="canonical" href="https://zhenrongwu.github.io/about"' build/about.html
           grep -q '<link rel="canonical" href="https://zhenrongwu.github.io/portfolio"' build/portfolio.html
           grep -q '<link rel="canonical" href="https://zhenrongwu.github.io/resume"' build/resume.html
+          grep -q '<link rel="canonical" href="https://zhenrongwu.github.io/en/"' build/en/index.html
+          grep -q '<link rel="canonical" href="https://zhenrongwu.github.io/en/about"' build/en/about.html
+          grep -q '<link rel="canonical" href="https://zhenrongwu.github.io/en/portfolio"' build/en/portfolio.html
+          grep -q '<link rel="canonical" href="https://zhenrongwu.github.io/en/resume"' build/en/resume.html
           grep -q 'content="noindex, follow"' build/404.html
           test -s build/sitemap.xml
           test -s build/resume.pdf
+          test -s build/resume-en.pdf
           test -s build/projects.json
           test -s build/projects/p1.webp
 

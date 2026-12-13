@@ -1,3 +1,4 @@
+import { pathWithoutLocale } from "./data/locale";
 import { preloadable } from "./utils/preloadable";
 
 export const Home = preloadable(() => import("./pages/Home"));
@@ -13,7 +14,4 @@ const pagesByPath: Record<string, typeof Home> = {
   "/resume": Resume,
 };
 
-export const pageFor = (pathname: string) => pagesByPath[pathname] ?? NotFound;
-
-export const withoutTrailingSlash = (pathname: string): string =>
-  pathname.length > 1 ? pathname.replace(/\/+$/, "") || "/" : pathname;
+export const pageFor = (pathname: string) => pagesByPath[pathWithoutLocale(pathname)] ?? NotFound;

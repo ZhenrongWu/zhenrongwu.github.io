@@ -11,7 +11,7 @@
       | 欄位          | 值                                        |
       | name          | 吳振榮                                    |
       | alternateName | Zhenrong Wu                               |
-      | jobTitle      | 遊戲與網頁開發者                          |
+      | jobTitle      | 軟體設計師                                |
       | url           | https://zhenrongwu.github.io/             |
       | sameAs        | https://github.com/ZhenrongWu             |
       | sameAs        | https://www.linkedin.com/in/zhenrong-wu   |
@@ -23,4 +23,14 @@
       | name       | ZHENRONG WU                   |
       | url        | https://zhenrongwu.github.io/ |
       | inLanguage | zh-Hant                       |
+      | inLanguage | en                            |
     並且 網站的作者是結構化資料中的 "Person"
+
+  場景: 英文首頁以英文描述同一個人
+    當 不執行 JavaScript 的爬蟲讀取 "/en/"
+    那麼 結構化資料描述一個 "Person"，內容如下：
+      | 欄位          | 值                                   |
+      | @id           | https://zhenrongwu.github.io/#person |
+      | name          | Zhenrong Wu                          |
+      | alternateName | 吳振榮                               |
+      | jobTitle      | Software Designer                    |

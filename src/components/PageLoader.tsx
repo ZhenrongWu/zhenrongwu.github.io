@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useMessages } from "../hooks/useLocale";
 
 const TICK_MS = 80;
 const CEILING = 92;
@@ -35,6 +36,7 @@ const usePrefersReducedMotion = (): boolean => {
 
 const PageLoader = ({ active }: PageLoaderProps) => {
   const reduceMotion = usePrefersReducedMotion();
+  const { loader } = useMessages();
   const [phase, setPhase] = useState<Phase>(active ? "loading" : "hidden");
   const [progress, setProgress] = useState(0);
   const [prevActive, setPrevActive] = useState(active);
@@ -84,7 +86,7 @@ const PageLoader = ({ active }: PageLoaderProps) => {
         <div
           className="page-loader-track"
           role="progressbar"
-          aria-label="頁面載入進度"
+          aria-label={loader.progress}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={showPercent ? percent : undefined}
@@ -95,7 +97,7 @@ const PageLoader = ({ active }: PageLoaderProps) => {
           />
         </div>
         <span className="visually-hidden">
-          {phase === "loading" ? "頁面載入中" : "頁面載入完成"}
+          {phase === "loading" ? loader.loading : loader.done}
         </span>
       </div>
     </div>

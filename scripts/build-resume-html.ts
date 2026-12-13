@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { HTML_LANG, type Locale } from "../src/data/locale.ts";
+import { MESSAGES } from "../src/data/messages.ts";
 import type { ResumeData } from "../src/data/resume.ts";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -24,7 +26,8 @@ function bullets(items: string[]): string {
   return `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
 }
 
-export function buildResumeHtml(data: ResumeData): string {
+export function buildResumeHtml(data: ResumeData, locale: Locale = "zh"): string {
+  const labels = MESSAGES[locale].resume;
   const info = data.personalInfo;
   const contact = [info.email, info.location]
     .filter(Boolean)
@@ -79,10 +82,10 @@ export function buildResumeHtml(data: ResumeData): string {
     .join("");
 
   return `<!doctype html>
-<html lang="zh-Hant">
+<html lang="${HTML_LANG[locale]}">
 <head>
 <meta charset="utf-8" />
-<title>${escapeHtml(info.name)}履歷</title>
+<title>${escapeHtml(labels.documentTitle(info.name))}</title>
 <style>
 ${[400, 500, 700].map(fontFace).join("\n")}
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -103,6 +106,7 @@ h3{font-size:10.5pt;font-weight:700;}
 .detail{color:#44404e;margin-top:2pt;}
 ul{margin:3pt 0 0 13pt;}
 li{margin-bottom:1.5pt;}
+html:lang(en) :is(h1,h2){letter-spacing:normal;}
 </style>
 </head>
 <body>
@@ -111,10 +115,10 @@ li{margin-bottom:1.5pt;}
 <p class="contact">${contact}</p>
 </header>
 <main>
-<section><h2>工作經驗</h2>${work}</section>
-<section><h2>教育背景</h2>${education}</section>
-<section><h2>競賽經驗</h2>${competitions}</section>
-<section><h2>個人成就</h2>${achievements}</section>
+<section><h2>${labels.work}</h2>${work}</section>
+<section><h2>${labels.education}</h2>${education}</section>
+<section><h2>${labels.competitions}</h2>${competitions}</section>
+<section><h2>${labels.achievements}</h2>${achievements}</section>
 </main>
 </body>
 </html>`;

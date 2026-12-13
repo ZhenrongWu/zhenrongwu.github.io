@@ -11,12 +11,12 @@ import {
   stripInlineStyles,
 } from "./generate-spa-fallback.ts";
 import { routes } from "../src/data/routes.ts";
-import { SITE_NAME, SITE_URL, STATIC_SEO_ATTR } from "../src/data/seo.ts";
+import { SITE_NAME, SITE_URL, STATIC_SEO_ATTR, headTags } from "../src/data/seo.ts";
 
 let tmpDir: string;
 const shell = [
   "<!doctype html>",
-  "<html>",
+  '<html lang="zh-Hant">',
   "  <head>",
   '    <meta name="robots" content="index, follow" />',
   "    <title>ZHENRONG WU</title>",
@@ -57,7 +57,12 @@ describe("applyRouteHead", () => {
   });
 
   it("noIndex 頁面改寫 robots 且不輸出 canonical 與 og:url", () => {
-    const html = applyRouteHead(shell, { title: "找不到頁面", description: "描述", noIndex: true });
+    const html = applyRouteHead(shell, {
+      title: "找不到頁面",
+      description: "描述",
+      pathname: "/404",
+      noIndex: true,
+    });
     expect(html).toContain('content="noindex, follow"');
     expect(html).not.toContain('content="index, follow"');
     expect(html).not.toContain('rel="canonical"');
@@ -67,7 +72,7 @@ describe("applyRouteHead", () => {
   it("注入的標籤都帶上可供前端清除的標記", () => {
     const html = applyRouteHead(shell, { description: '含 "引號" 的描述', pathname: "/" });
     const injected = html.match(new RegExp(STATIC_SEO_ATTR, "g")) ?? [];
-    expect(injected.length).toBe(8);
+    expect(injected.length).toBe(headTags("/", {}).length + 1);
     expect(html).toContain("&quot;引號&quot;");
   });
 
@@ -92,9 +97,12 @@ describe("applyRouteHead", () => {
   });
 
   it("index.html 缺少 title 時拋出錯誤而非靜默產出無標題頁面", () => {
-    expect(() => applyRouteHead("<html><head></head></html>", { description: "描述" })).toThrow(
-      /<title>/
-    );
+    expect(() =>
+      applyRouteHead('<html lang="zh-Hant"><head></head></html>', {
+        description: "描述",
+        pathname: "/",
+      })
+    ).toThrow(/<title>/);
   });
 });
 
@@ -133,12 +141,28 @@ const fakeRender = async (url: string): Promise<string> =>
   `<title>${url}</title><meta name="description" content="${url}"/><main style="opacity:0"><h1>頁面 ${url}</h1></main>`;
 
 describe("createSpaFallback", () => {
-  it("為每個非根路由建立 <route>.html，讓 GitHub Pages 回 200 且不轉址", async () => {
+  it("子頁面輸出 <route>.html、各語言首頁輸出 index.html，讓 GitHub Pages 回 200 且不轉址", async () => {
+    const written = await createSpaFallback(tmpDir, fakeRender, routes);
+    expect(written.map((file) => path.relative(tmpDir, file)).sort()).toEqual(
+      [
+        "404.html",
+        "index.html",
+        "about.html",
+        "portfolio.html",
+        "resume.html",
+        "en/index.html",
+        "en/about.html",
+        "en/portfolio.html",
+        "en/resume.html",
+      ].sort()
+    );
+  });
+
+  it("每個語言的頁面標示自己的語言", async () => {
     await createSpaFallback(tmpDir, fakeRender, routes);
-    for (const { url } of routes) {
-      if (url === "/") continue;
-      expect(fs.existsSync(path.join(tmpDir, `${url.slice(1)}.html`))).toBe(true);
-    }
+    expect(read("about.html")).toContain('<html lang="zh-Hant"');
+    expect(read("en/about.html")).toContain('<html lang="en"');
+    expect(read("en/about.html")).toContain('content="en_US"');
   });
 
   it("每個路由的 canonical 都指向自己，彼此不再是相同的 HTML", async () => {
@@ -160,6 +184,7 @@ describe("createSpaFallback", () => {
   it("只有首頁帶結構化資料", async () => {
     await createSpaFallback(tmpDir, fakeRender, routes);
     expect(read("index.html")).toContain("application/ld+json");
+    expect(read("en/index.html")).toContain("application/ld+json");
     expect(read("about.html")).not.toContain("application/ld+json");
     expect(read("404.html")).not.toContain("application/ld+json");
   });

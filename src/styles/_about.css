@@ -1,40 +1,95 @@
+.about-intro,
+.about-quote {
+  padding: 1.5rem;
+  border-radius: var(--border-radius-md);
+  background-color: var(--lavender-light);
+  text-align: center;
+}
+
+.about-intro p {
+  max-width: 48rem;
+  margin-inline: auto;
+  text-wrap: pretty;
+}
+
+.about-section {
+  margin-block: 3rem;
+}
+
+.about-section-title {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
 .skill-card,
 .hobby-card {
-  position: relative;
-  transform: scale(1);
-  transition: transform 0.3s ease;
+  --hover-scale: 1.03;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  border: 2px solid var(--lavender-border);
+  border-radius: var(--border-radius-sm);
+  text-align: center;
 }
-.skill-card::after,
-.hobby-card::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border: 2px solid rgba(108, 99, 255, 0.35);
-  border-radius: 0.3rem;
-  transition: transform 0.3s ease;
-  pointer-events: none;
+
+.skill-card {
+  padding: 1rem 0.25rem;
 }
-.skill-card:hover,
-.hobby-card:hover {
-  transform: scale(1.1);
+
+.hobby-card {
+  padding: 1.5rem 0.25rem;
 }
-.skill-card:hover::after,
-.hobby-card:hover::after {
-  transform: scale(1);
+
+.skill-card p {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.skill-card-icon,
+.hobby-card-icon {
+  display: flex;
+  margin-bottom: 0.625rem;
+  font-size: 2rem;
+  transition: scale 0.3s var(--ease-soft);
+}
+
+.skill-card-icon svg,
+.hobby-card-icon svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+}
+
+.hobby-card-icon {
+  font-size: 2.5rem;
+}
+
+@media (hover: hover) {
+  .skill-card:hover .skill-card-icon,
+  .hobby-card:hover .hobby-card-icon {
+    scale: 1.12;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .skill-card p {
+    font-size: 0.75rem;
+  }
+
+  .hobby-card h3 {
+    font-size: 1rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skill-card,
-  .hobby-card,
-  .skill-card::after,
-  .hobby-card::after {
+  .skill-card .skill-card-icon,
+  .hobby-card .hobby-card-icon {
+    scale: none;
     transition: none;
-  }
-  .skill-card:hover,
-  .hobby-card:hover {
-    transform: none;
   }
 }

@@ -1,31 +1,28 @@
+import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { DEFAULT_DESCRIPTION, canonicalUrl, fullTitle } from "../data/seo";
+import { HTML_LANG } from "../data/locale";
+import { fullTitle, headTags, type PageHead } from "../data/seo";
+import { useLocale } from "../hooks/useLocale";
 
-type SeoProps = {
-  title?: string;
-  description?: string;
-  noIndex?: boolean;
-};
-
-const Seo = ({ title, description = DEFAULT_DESCRIPTION, noIndex = false }: SeoProps) => {
+const Seo = (page: PageHead) => {
   const { pathname } = useLocation();
-  const pageTitle = fullTitle(title);
-  const canonical = canonicalUrl(pathname);
+  const locale = useLocale();
+
+  useEffect(() => {
+    document.documentElement.lang = HTML_LANG[locale];
+  }, [locale]);
 
   return (
     <>
-      <title>{pageTitle}</title>
-      <meta name="description" content={description} />
-      {noIndex ? (
-        <meta name="robots" content="noindex, follow" />
-      ) : (
-        <link rel="canonical" href={canonical} />
-      )}
-      <meta property="og:title" content={pageTitle} />
-      <meta property="og:description" content={description} />
-      <meta property="og:url" content={canonical} />
-      <meta name="twitter:title" content={pageTitle} />
-      <meta name="twitter:description" content={description} />
+      <title>{fullTitle(page.title)}</title>
+      {headTags(pathname, page).map((item) => {
+        const key = Object.values(item.attrs).join(" ");
+        return item.tag === "link" ? (
+          <link key={key} {...item.attrs} />
+        ) : (
+          <meta key={key} {...item.attrs} />
+        );
+      })}
     </>
   );
 };

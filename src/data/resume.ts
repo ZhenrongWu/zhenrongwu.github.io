@@ -45,7 +45,7 @@ export type ResumeData = {
 export const resumeData: ResumeData = {
   personalInfo: {
     name: "吳振榮",
-    title: "遊戲與網頁開發者",
+    title: "軟體設計師",
     email: "tim4224171@gmail.com",
     location: "台灣，高雄市",
   },
@@ -200,7 +200,7 @@ export const resumeData: ResumeData = {
       name: "Global Game Jam 2022",
       year: "2022/01",
       result: "參加",
-      description: "活動主題是 Duolity，製作 2D 遊戲，主要負責遊戲核心功能跟功能整合",
+      description: "活動主題是 Duality，製作 2D 遊戲，主要負責遊戲核心功能跟功能整合",
     },
     {
       name: "全國大專程式設計極客挑戰賽",

@@ -5,10 +5,11 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 import * as fontkit from "fontkit";
 import { buildResumeHtml } from "./build-resume-html.ts";
-import { resumeData } from "../src/data/resume.ts";
+import { LOCALES, type Locale } from "../src/data/locale.ts";
+import { MESSAGES } from "../src/data/messages.ts";
+import { resumes } from "../src/data/resumes.ts";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const resumePdfName = "resume.pdf";
 
 async function renderResumePdf(html: string): Promise<Buffer> {
   const browser = await chromium.launch({ channel: "chrome" });
@@ -172,8 +173,8 @@ export function validateResumePdf(
   return problems;
 }
 
-export async function generateResumePdf(): Promise<string> {
-  const html = buildResumeHtml(resumeData);
+export async function generateResumePdf(locale: Locale): Promise<string> {
+  const html = buildResumeHtml(resumes[locale], locale);
   const pdf = await renderResumePdf(html);
   const problems = validateResumePdf(
     pdf,
@@ -183,7 +184,7 @@ export async function generateResumePdf(): Promise<string> {
   if (problems.length > 0) {
     throw new Error(`履歷 PDF 驗證未通過：${problems.join("；")}`);
   }
-  const target = path.join(rootDir, "public", resumePdfName);
+  const target = path.join(rootDir, "public", MESSAGES[locale].resume.pdfUrl);
   fs.writeFileSync(target, pdf);
   return target;
 }
@@ -192,6 +193,8 @@ const isDirectRun =
   process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
 
 if (isDirectRun) {
-  const file = await generateResumePdf();
-  console.log(`✓ 已產生履歷 PDF：${path.relative(rootDir, file)}，請確認內容後 commit`);
+  for (const locale of LOCALES) {
+    const file = await generateResumePdf(locale);
+    console.log(`✓ 已產生履歷 PDF：${path.relative(rootDir, file)}，請確認內容後 commit`);
+  }
 }

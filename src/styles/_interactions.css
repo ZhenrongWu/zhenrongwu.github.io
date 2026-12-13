@@ -1,0 +1,46 @@
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.navbar-lavender,
+.footer-lavender {
+  --focus-ring: #ffffff;
+}
+
+.hover-card,
+.hover-pop {
+  transition-property:
+    scale, opacity, visibility, color, background-color, border-color, box-shadow;
+  transition-duration: 0.3s;
+  transition-timing-function: var(--ease-soft);
+}
+
+.hover-pop:active {
+  scale: 0.96;
+}
+
+@media (hover: hover) {
+  .hover-card:hover {
+    scale: var(--hover-scale, 1.01);
+    border-color: var(--lavender-border-strong);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .hover-pop:hover:not(:active) {
+    scale: 1.06;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-card,
+  .hover-pop {
+    transition: none;
+  }
+
+  .hover-card:hover,
+  .hover-pop:is(:hover, :active),
+  .hover-pop:hover:not(:active) {
+    scale: none;
+  }
+}

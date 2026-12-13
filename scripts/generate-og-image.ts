@@ -2,17 +2,22 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
-import { resumeData } from "../src/data/resume.ts";
-import { SITE_URL } from "../src/data/seo.ts";
+import { HTML_LANG, LOCALES, type Locale } from "../src/data/locale.ts";
+import { resumes } from "../src/data/resumes.ts";
+import {
+  OG_IMAGES,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_WIDTH,
+  OWNER_NAMES,
+  SITE_URL,
+} from "../src/data/seo.ts";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-export const OG_IMAGE_WIDTH = 1200;
-export const OG_IMAGE_HEIGHT = 630;
-
 type OgImageContent = {
+  locale: Locale;
   name: string;
-  englishName: string;
+  otherName: string;
   title: string;
   site: string;
   avatarDataUrl: string;
@@ -24,7 +29,7 @@ const escapeHtml = (value: string): string =>
 
 export function buildOgImageHtml(content: OgImageContent): string {
   return `<!doctype html>
-<html lang="zh-Hant">
+<html lang="${HTML_LANG[content.locale]}">
 <head>
 <meta charset="utf-8" />
 <style>
@@ -51,8 +56,8 @@ export function buildOgImageHtml(content: OgImageContent): string {
     box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
     flex-shrink: 0;
   }
-  .name { font-size: 96px; font-weight: 700; line-height: 1.1; }
-  .english { margin-top: 8px; font-size: 40px; font-weight: 400; opacity: 0.9; }
+  .name { font-size: ${content.locale === "zh" ? 96 : 80}px; font-weight: 700; line-height: 1.1; }
+  .other-name { margin-top: 8px; font-size: 40px; font-weight: 400; opacity: 0.9; }
   .title { margin-top: 36px; font-size: 40px; font-weight: 700; }
   .site { margin-top: 48px; font-size: 26px; font-weight: 400; opacity: 0.75; }
 </style>
@@ -61,7 +66,7 @@ export function buildOgImageHtml(content: OgImageContent): string {
   <img class="avatar" src="${content.avatarDataUrl}" alt="" />
   <div>
     <div class="name">${escapeHtml(content.name)}</div>
-    <div class="english">${escapeHtml(content.englishName)}</div>
+    <div class="other-name">${escapeHtml(content.otherName)}</div>
     <div class="title">${escapeHtml(content.title)}</div>
     <div class="site">${escapeHtml(content.site)}</div>
   </div>
@@ -90,18 +95,21 @@ const isDirectRun =
   process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
 
 if (isDirectRun) {
-  const html = buildOgImageHtml({
-    name: resumeData.personalInfo.name,
-    englishName: "Zhenrong Wu",
-    title: resumeData.personalInfo.title,
-    site: new URL(SITE_URL).host,
-    avatarDataUrl: dataUrl("src/assets/images/avatar.webp", "image/webp"),
-    fontDataUrls: {
-      regular: dataUrl("src/assets/fonts/NotoSansTC-400.woff2", "font/woff2"),
-      bold: dataUrl("src/assets/fonts/NotoSansTC-700.woff2", "font/woff2"),
-    },
-  });
-  const target = path.join(rootDir, "public", "og-image.jpg");
-  fs.writeFileSync(target, await renderOgImage(html));
-  console.log(`✓ 已產生分享預覽圖：${path.relative(rootDir, target)}`);
+  for (const locale of LOCALES) {
+    const html = buildOgImageHtml({
+      locale,
+      name: OWNER_NAMES[locale],
+      otherName: OWNER_NAMES[locale === "zh" ? "en" : "zh"],
+      title: resumes[locale].personalInfo.title,
+      site: new URL(SITE_URL).host,
+      avatarDataUrl: dataUrl("src/assets/images/avatar.webp", "image/webp"),
+      fontDataUrls: {
+        regular: dataUrl("src/assets/fonts/NotoSansTC-400.woff2", "font/woff2"),
+        bold: dataUrl("src/assets/fonts/NotoSansTC-700.woff2", "font/woff2"),
+      },
+    });
+    const target = path.join(rootDir, "public", OG_IMAGES[locale].file);
+    fs.writeFileSync(target, await renderOgImage(html));
+    console.log(`✓ 已產生分享預覽圖：${path.relative(rootDir, target)}`);
+  }
 }

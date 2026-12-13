@@ -2,61 +2,49 @@ import { Row, Col } from "react-bootstrap";
 import { Link } from "react-router-dom";
 import TypingEffect from "../components/TypingEffect";
 import Seo from "../components/Seo";
+import { localePath } from "../data/locale";
 import { seoFor } from "../data/routes";
+import { useLocale, useMessages } from "../hooks/useLocale";
 import LazyImage from "../components/LazyImage";
 import avatarImg from "../assets/images/avatar.webp";
 
-const HERO_TITLES = ["軟體設計師", "遊戲開發者", "網頁開發者", "自由接案者", "授課講師"];
-
-const HERO_TITLE_LABEL = `我是${HERO_TITLES.join("、")}`;
-
 const Home = () => {
+  const locale = useLocale();
+  const { home } = useMessages();
+
   return (
-    <div className="home-centered-container">
-      <Seo {...seoFor("/")} />
-      <Row className="align-items-center w-100 gy-4">
-        <Col lg={6} md={12} className="order-2 order-lg-1">
-          <div className="text-center text-lg-start px-3 px-md-5">
-            <h1 className="fw-bold mb-3">
-              Hi! 我是
-              <span className="text-lavender">吳振榮</span>
-            </h1>
-            <div className="mb-4">
-              <h2 className="h4 text-lavender-dark mb-0">
-                <span className="visually-hidden">{HERO_TITLE_LABEL}</span>
-                <TypingEffect sequence={HERO_TITLES} />
-              </h2>
-            </div>
-
-            <p className="mb-4 home-paragraph">
-              每一個專案對我來說，都像是自己的孩子一樣珍貴。
-              我用心呵護和投入熱情，因為這是我所熱愛的領域。
-              在這個瞬息萬變的數位時代，我始終保持著學習的熱忱與行動力。
-              <span className="text-lavender">持續思考與成長</span>
-              ，是我認為成為一名優秀軟體設計師最重要的核心能力。
-              這份熱情與堅持，讓我在每一次挑戰中都能全力以赴，並從中找到成就感與喜悅。
-            </p>
-
-            <div className="home-button-container d-flex flex-row gap-3 justify-content-center justify-content-lg-start">
-              <Link to="/portfolio" className="btn btn-lavender">
-                查看作品集
-              </Link>
-            </div>
-          </div>
+    <div className="home-section">
+      <Seo {...seoFor("/", locale)} />
+      <Row className="align-items-center gy-4 gx-lg-5">
+        <Col lg={6} className="order-2 order-lg-1 text-center text-lg-start">
+          <h1 className="fw-bold mb-3">
+            {home.greeting.plain}
+            <span className="text-lavender">{home.greeting.accent}</span>
+          </h1>
+          <h2 className="h4 text-lavender-dark mb-4">
+            <span className="visually-hidden">{home.titlesLabel}</span>
+            <TypingEffect sequence={home.titles} />
+          </h2>
+          <p className="mb-4 home-paragraph">
+            {home.intro.before}
+            <span className="text-lavender">{home.intro.accent}</span>
+            {home.intro.after}
+          </p>
+          <Link to={localePath(locale, "/portfolio")} className="btn btn-lavender">
+            {home.viewPortfolio}
+          </Link>
         </Col>
 
-        <Col lg={6} md={12} className="order-1 order-lg-2">
-          <div className="home-image-section d-flex align-items-center justify-content-center">
-            <div className="home-image-wrapper">
-              <LazyImage
-                src={avatarImg}
-                alt="吳振榮個人照"
-                width={640}
-                height={512}
-                eager
-                className="img-fluid rounded"
-              />
-            </div>
+        <Col lg={6} className="order-1 order-lg-2">
+          <div className="home-image-wrapper">
+            <LazyImage
+              src={avatarImg}
+              alt={home.photoAlt}
+              width={640}
+              height={512}
+              eager
+              className="img-fluid"
+            />
           </div>
         </Col>
       </Row>

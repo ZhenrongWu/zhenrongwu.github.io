@@ -117,3 +117,12 @@ Then("分享預覽以大圖卡片顯示 {string}", async ({ scene, request }, im
   expect(image.status()).toBe(200);
   expect(image.headers()["content-type"]).toMatch(/^image\//);
 });
+
+Then("網頁宣告以下語言版本：", async ({ scene }, table: { hashes(): Record<string, string>[] }) => {
+  const declared = await currentPage(scene)
+    .locator('link[rel="alternate"][hreflang]')
+    .evaluateAll((links) =>
+      links.map((link) => [link.getAttribute("hreflang"), link.getAttribute("href")])
+    );
+  expect(declared).toEqual(table.hashes().map((row) => [row["語言"], row["網址"]]));
+});

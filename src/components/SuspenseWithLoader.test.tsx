@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { lazy, type ComponentType } from "react";
 import { render, screen, act } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import SuspenseWithLoader from "./SuspenseWithLoader";
 import { mockMatchMedia } from "../test/setup";
 type LazyModule = { default: ComponentType };
@@ -30,7 +31,8 @@ describe("SuspenseWithLoader", () => {
     const { container } = render(
       <SuspenseWithLoader>
         <Lazy />
-      </SuspenseWithLoader>
+      </SuspenseWithLoader>,
+      { wrapper: MemoryRouter }
     );
 
     expect(screen.getByRole("progressbar")).toBeInTheDocument();

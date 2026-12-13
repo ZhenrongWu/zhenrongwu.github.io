@@ -28,3 +28,18 @@ Then("畫面沒有電話號碼", async ({ scene }) => {
   await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
   expect(await page.locator("body").innerText()).not.toMatch(PHONE_PATTERN);
 });
+
+Then("內容裡可以用 Tab 停留的都是連結或按鈕", async ({ scene }) => {
+  const others = await currentPage(scene)
+    .locator("main [tabindex]:not([tabindex='-1']):not(a):not(button)")
+    .evaluateAll((elements) => elements.map((element) => element.textContent));
+  expect(others).toEqual([]);
+});
+
+Then("工作經驗與競賽經驗的標題在同一條水平線上", async ({ scene }) => {
+  const page = currentPage(scene);
+  const work = (await page.locator("#work-experience").boundingBox())!;
+  const competitions = (await page.locator("#competitions").boundingBox())!;
+  expect(Math.abs(work.y - competitions.y)).toBeLessThanOrEqual(1);
+  expect(competitions.x).toBeGreaterThan(work.x + work.width);
+});

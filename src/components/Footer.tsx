@@ -1,45 +1,42 @@
 import type { ReactNode } from "react";
-import { Container, Row, Col } from "react-bootstrap";
+import { Container } from "react-bootstrap";
 import { FaGithub, FaLinkedin, FaCode } from "react-icons/fa";
 import { socialLinks, type SocialLink } from "../data/social";
+import { useLocale, useMessages } from "../hooks/useLocale";
 
 const icons: Record<SocialLink["id"], ReactNode> = {
-  devherohub: <FaCode />,
-  github: <FaGithub />,
-  linkedin: <FaLinkedin />,
+  devherohub: <FaCode aria-hidden="true" />,
+  github: <FaGithub aria-hidden="true" />,
+  linkedin: <FaLinkedin aria-hidden="true" />,
 };
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const locale = useLocale();
+  const { siteName } = useMessages();
 
   return (
-    <footer className="footer-lavender py-3">
-      <Container>
-        <Row className="align-items-center gy-2">
-          <Col lg={4} sm={12} className="text-center text-lg-start">
-            <p className="footer-text h6 mb-0">Designed and Developed by Zhenrong Wu</p>
-          </Col>
-          <Col lg={4} sm={12} className="text-center">
-            <p className="footer-text h6 mb-0">Copyright © {currentYear} 我的網站</p>
-          </Col>
-          <Col lg={4} sm={12} className="text-center text-lg-end">
-            <div className="d-flex gap-3 justify-content-center justify-content-lg-end">
-              {socialLinks.map(({ id, url, label }) => (
-                <a
-                  key={url}
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="social-icon-link"
-                  title={label}
-                >
-                  <span className="social-icon fs-4">{icons[id]}</span>
-                </a>
-              ))}
-            </div>
-          </Col>
-        </Row>
+    <footer className="footer-lavender">
+      <Container fluid className="site-container footer-bar">
+        <p className="footer-text footer-credit">Designed and Developed by Zhenrong Wu</p>
+        <p className="footer-text footer-copyright">
+          Copyright © {currentYear} {siteName}
+        </p>
+        <div className="footer-social">
+          {socialLinks.map(({ id, url, label }) => (
+            <a
+              key={id}
+              href={url[locale]}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label[locale]}
+              className="social-icon-link hover-pop"
+              title={label[locale]}
+            >
+              {icons[id]}
+            </a>
+          ))}
+        </div>
       </Container>
     </footer>
   );

@@ -2,7 +2,8 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
-import { pageFor, withoutTrailingSlash } from "./pageModules";
+import { canonicalPath } from "./data/locale";
+import { pageFor } from "./pageModules";
 import { removeStaticSeo } from "./utils/removeStaticSeo";
 import { preventFraming } from "./utils/preventFraming";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -15,7 +16,7 @@ if (!container) {
 
 const applyCanonicalPath = (): string => {
   const { pathname, search, hash } = window.location;
-  const canonical = withoutTrailingSlash(pathname);
+  const canonical = canonicalPath(pathname);
   if (canonical !== pathname) {
     window.history.replaceState(window.history.state, "", `${canonical}${search}${hash}`);
   }
