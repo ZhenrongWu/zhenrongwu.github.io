@@ -89,7 +89,7 @@ export const MESSAGES: Record<Locale, Messages> = {
       title: { plain: "關於", accent: "我" },
       introTitle: "專業簡介",
       intro:
-        "大家好，我來自台灣，目前是一位軟體工程師。專注於遊戲開發和網頁應用程式設計，致力於帶給用戶良好的體驗。",
+        "大家好，我來自台灣，目前是一位軟體設計師。專注於遊戲開發和網頁應用程式設計，致力於帶給用戶良好的體驗。",
       experience: {
         beforeYears: "擁有",
         years: (count) => `${toChineseNumber(count)}年以上`,
@@ -155,7 +155,7 @@ export const MESSAGES: Record<Locale, Messages> = {
       title: { plain: "About ", accent: "Me" },
       introTitle: "Professional summary",
       intro:
-        "Hello! I'm a software engineer from Taiwan. I focus on game development and web application design, and I'm dedicated to giving users a great experience.",
+        "Hello! I'm a software designer from Taiwan. I focus on game development and web application design, and I'm dedicated to giving users a great experience.",
       experience: {
         beforeYears: "I have",
         years: (count) => `${count}+ years`,
