@@ -75,7 +75,9 @@ const Navigation = () => {
                   aria-current={isActive ? "page" : undefined}
                   onClick={collapse}
                 >
-                  <span className="nav-link-label">{label}</span>
+                  <span className="nav-link-label" data-label={label}>
+                    {label}
+                  </span>
                 </Nav.Link>
               );
             })}

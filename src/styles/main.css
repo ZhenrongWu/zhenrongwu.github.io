@@ -83,6 +83,10 @@
   }
 }
 
+html {
+  overflow-y: scroll;
+}
+
 .site-container {
   max-width: calc(var(--content-width) + 2 * var(--site-gutter));
   padding-inline: var(--site-gutter);

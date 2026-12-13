@@ -1,6 +1,6 @@
 import http from "node:http";
 import type { AddressInfo } from "node:net";
-import type { APIResponse, Download, Page } from "@playwright/test";
+import { chromium, type APIResponse, type Download, type Page } from "@playwright/test";
 import { createBdd, test as base } from "playwright-bdd";
 import type { FeedProject } from "./support/projects-feed";
 
@@ -11,11 +11,13 @@ export type Scene = {
   download?: Download;
   project?: FeedProject;
   projects?: FeedProject[];
+  navbars?: Record<string, number[][]>;
 };
 
 type Fixtures = {
   scene: Scene;
   crawlerPage: Page;
+  classicScrollbarPage: Page;
   otherSite: (html: string) => Promise<string>;
 };
 
@@ -41,6 +43,15 @@ export const test = base.extend<Fixtures>({
     const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
     await use(await context.newPage());
     await context.close();
+  },
+  classicScrollbarPage: async ({ baseURL }, use) => {
+    const browser = await chromium.launch({
+      channel: "chrome",
+      ignoreDefaultArgs: ["--hide-scrollbars"],
+      args: ["--disable-features=OverlayScrollbar"],
+    });
+    await use(await browser.newPage({ baseURL, locale: "zh-TW" }));
+    await browser.close();
   },
 });
 

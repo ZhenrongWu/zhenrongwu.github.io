@@ -68,6 +68,20 @@
         | 390  |
         | 768  |
 
+  Rule: 導覽列在每一頁的位置都相同
+
+    場景大綱: 捲軸會佔寬度時，<寬度> 像素寬的 <首頁> 與其他頁的導覽列相同
+      假設 訪客的捲軸會佔寬度
+      當 他以 <寬度> 像素寬的視窗依序開啟 "<頁面>"
+      那麼 站名、每個選單連結與語言按鈕的位置在每一頁都相同
+
+      例子:
+        | 寬度 | 首頁 | 頁面                                                     |
+        | 390  | /    | /, /about, /portfolio, /resume, /no-such-page            |
+        | 1440 | /    | /, /about, /portfolio, /resume, /no-such-page            |
+        | 1440 | /en/ | /en/, /en/about, /en/portfolio, /en/resume, /en/no-such-page |
+        | 1920 | /    | /, /about, /portfolio, /resume, /no-such-page            |
+
   Rule: 捲到最底時，回到頂部按鈕與頁尾最後一列對齊，而且不遮住頁尾內容
 
     場景大綱: <寬度> 像素寬時 <網址> 的頁尾

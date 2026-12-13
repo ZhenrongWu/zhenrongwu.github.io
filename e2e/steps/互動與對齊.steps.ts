@@ -74,6 +74,17 @@ const contentEdges = async (page: Page) => {
   };
 };
 
+const navbarPositions = (page: Page) =>
+  page
+    .locator(".navbar")
+    .locator(".navbar-brand, .nav-link, .language-menu-button, .navbar-toggler")
+    .evaluateAll((elements) =>
+      elements.map((element) => {
+        const { x, y, width, height } = element.getBoundingClientRect();
+        return [x, y, width, height].map((value) => Math.round(value * 10) / 10);
+      })
+    );
+
 const expectSameLine = (values: Record<string, number>) => {
   const numbers = Object.values(values);
   expect(Math.max(...numbers) - Math.min(...numbers), JSON.stringify(values)).toBeLessThanOrEqual(
@@ -91,6 +102,33 @@ Given(
     scene.current = page;
   }
 );
+
+Given("訪客的捲軸會佔寬度", async ({ classicScrollbarPage, scene }) => {
+  scene.current = classicScrollbarPage;
+});
+
+When(
+  "他以 {int} 像素寬的視窗依序開啟 {string}",
+  async ({ scene }, width: number, paths: string) => {
+    const page = currentPage(scene);
+    await page.setViewportSize({ width, height: HEIGHT });
+    scene.navbars = {};
+    for (const path of paths.split(", ")) {
+      await page.goto(path);
+      await page.locator("main h1").first().waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      scene.navbars[path] = await navbarPositions(page);
+    }
+  }
+);
+
+Then("站名、每個選單連結與語言按鈕的位置在每一頁都相同", async ({ scene }) => {
+  const [first, ...others] = Object.entries(scene.navbars ?? {});
+  expect(others.length).toBeGreaterThan(0);
+  for (const [path, positions] of others) {
+    expect(positions, `${path} 與 ${first![0]}`).toEqual(first![1]);
+  }
+});
 
 When("他捲到頁尾", async ({ scene }) => {
   const page = currentPage(scene);
