@@ -237,6 +237,12 @@ export const resumeData: ResumeData = {
   ],
   achievements: [
     {
+      title: "半程馬拉松完賽",
+      period: "2026.04",
+      description: "2026 ZEPRO RUN 全國半程馬拉松－高雄場",
+      highlights: ["完成 21 公里組"],
+    },
+    {
       title: "去日本見前同事們",
       period: "2024.10",
       description: "日本東京見前同事，為期 6 天",
@@ -253,6 +259,12 @@ export const resumeData: ResumeData = {
         "認識不同陌生人的故事",
         "與朋友們的重逢",
       ],
+    },
+    {
+      title: "日月潭泳渡完賽",
+      period: "2023.09",
+      description: "第 41 屆日月潭國際萬人泳渡嘉年華",
+      highlights: ["橫渡日月潭，全程約 3,000 公尺"],
     },
     {
       title: "單車環島",
