@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { chromium } from "playwright-core";
+import { escapeHtml } from "./escape-html.ts";
+import { isDirectRun, rootDir } from "./project.ts";
+import { renderPage } from "./render-page.ts";
 import { HTML_LANG, LOCALES, type Locale } from "../src/data/locale.ts";
 import { resumes } from "../src/data/resumes.ts";
 import {
@@ -12,8 +13,6 @@ import {
   SITE_URL,
 } from "../src/data/seo.ts";
 
-const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-
 type OgImageContent = {
   locale: Locale;
   name: string;
@@ -23,9 +22,6 @@ type OgImageContent = {
   avatarDataUrl: string;
   fontDataUrls: { regular: string; bold: string };
 };
-
-const escapeHtml = (value: string): string =>
-  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export function buildOgImageHtml(content: OgImageContent): string {
   return `<!doctype html>
@@ -77,24 +73,12 @@ export function buildOgImageHtml(content: OgImageContent): string {
 const dataUrl = (file: string, type: string): string =>
   `data:${type};base64,${fs.readFileSync(path.join(rootDir, file)).toString("base64")}`;
 
-async function renderOgImage(html: string): Promise<Buffer> {
-  const browser = await chromium.launch({ channel: "chrome" });
-  try {
-    const page = await browser.newPage({
-      viewport: { width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT },
-    });
-    await page.setContent(html, { waitUntil: "load" });
-    await page.evaluate(() => document.fonts.ready);
-    return await page.screenshot({ type: "jpeg", quality: 90 });
-  } finally {
-    await browser.close();
-  }
-}
+const renderOgImage = (html: string): Promise<Buffer> =>
+  renderPage(html, (page) => page.screenshot({ type: "jpeg", quality: 90 }), {
+    viewport: { width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT },
+  });
 
-const isDirectRun =
-  process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
-
-if (isDirectRun) {
+if (isDirectRun(import.meta.url)) {
   for (const locale of LOCALES) {
     const html = buildOgImageHtml({
       locale,

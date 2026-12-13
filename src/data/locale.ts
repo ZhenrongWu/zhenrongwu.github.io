@@ -20,7 +20,13 @@ export const pathWithoutLocale = (pathname: string): string => {
   return locale === DEFAULT_LOCALE ? pathname : pathname.slice(locale.length + 1) || "/";
 };
 
+const trimTrailingSlashes = (pathname: string): string => {
+  let end = pathname.length;
+  while (pathname[end - 1] === "/") end--;
+  return pathname.slice(0, end) || "/";
+};
+
 export const canonicalPath = (pathname: string): string => {
-  const trimmed = pathname.replace(/\/+$/, "") || "/";
+  const trimmed = trimTrailingSlashes(pathname);
   return pathWithoutLocale(trimmed) === "/" ? localePath(localeOfPath(trimmed), "/") : trimmed;
 };

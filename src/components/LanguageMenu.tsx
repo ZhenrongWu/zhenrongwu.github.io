@@ -1,8 +1,9 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { FaCheck } from "react-icons/fa";
 import { HTML_LANG, LANGUAGE_NAME, LOCALES, localePath, pathWithoutLocale } from "../data/locale";
 import { pagePaths } from "../data/routes";
+import { useDismiss } from "../hooks/useDismiss";
 import { useLocale, useMessages } from "../hooks/useLocale";
 
 const LanguageMenu = ({ className = "" }: { className?: string }) => {
@@ -17,23 +18,7 @@ const LanguageMenu = ({ className = "" }: { className?: string }) => {
   const currentPath = pathWithoutLocale(pathname);
   const targetPath = pagePaths.includes(currentPath) ? currentPath : "/";
 
-  useEffect(() => {
-    if (!isOpen) return undefined;
-    const handlePointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setIsOpen(false);
-    };
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      setIsOpen(false);
-      buttonRef.current?.focus();
-    };
-    document.addEventListener("pointerdown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isOpen]);
+  useDismiss({ isOpen, containerRef: rootRef, triggerRef: buttonRef, setIsOpen });
 
   return (
     <div ref={rootRef} className={`language-menu ${className}`}>

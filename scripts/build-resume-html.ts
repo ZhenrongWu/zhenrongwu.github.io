@@ -1,20 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { HTML_LANG, type Locale } from "../src/data/locale.ts";
 import { MESSAGES } from "../src/data/messages.ts";
 import type { ResumeData } from "../src/data/resume.ts";
+import { escapeHtml } from "./escape-html.ts";
+import { rootDir } from "./project.ts";
 
-const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const fontDir = path.join(rootDir, "src/assets/fonts");
-
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
 
 function fontFace(weight: number): string {
   const data = fs.readFileSync(path.join(fontDir, `NotoSansTC-${weight}.woff2`)).toString("base64");
@@ -26,6 +18,19 @@ function bullets(items: string[]): string {
   return `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
 }
 
+const detail = (text: string): string => `<p class="detail">${escapeHtml(text)}</p>`;
+
+const entry = (heading: string, period: string, ...body: string[]): string =>
+  [
+    '<article class="entry">',
+    `<div class="entry-head"><h3>${heading}</h3><span class="period">${escapeHtml(period)}</span></div>`,
+    ...body,
+    "</article>",
+  ].join("");
+
+const section = (title: string, entries: string[]): string =>
+  `<section><h2>${title}</h2>${entries.join("")}</section>`;
+
 export function buildResumeHtml(data: ResumeData, locale: Locale = "zh"): string {
   const labels = MESSAGES[locale].resume;
   const info = data.personalInfo;
@@ -34,52 +39,35 @@ export function buildResumeHtml(data: ResumeData, locale: Locale = "zh"): string
     .map(escapeHtml)
     .join('<span class="dot">・</span>');
 
-  const work = data.workExperience
-    .map((job) => {
-      const org = [job.company, job.location].filter(Boolean).map(escapeHtml).join("・");
-      return [
-        '<article class="entry">',
-        `<div class="entry-head"><h3>${escapeHtml(job.position)}</h3><span class="period">${escapeHtml(job.period)}</span></div>`,
-        org ? `<p class="org">${org}</p>` : "",
-        bullets(job.responsibilities),
-        "</article>",
-      ].join("");
-    })
-    .join("");
+  const work = data.workExperience.map((job) => {
+    const org = [job.company, job.location].filter(Boolean).map(escapeHtml).join("・");
+    return entry(
+      escapeHtml(job.position),
+      job.period,
+      org ? `<p class="org">${org}</p>` : "",
+      bullets(job.responsibilities)
+    );
+  });
 
-  const education = data.education
-    .map((item) =>
-      [
-        '<article class="entry">',
-        `<div class="entry-head"><h3>${escapeHtml(item.institution)}</h3><span class="period">${escapeHtml(item.period)}</span></div>`,
-        `<p class="org">${escapeHtml(item.degree)}</p>`,
-        "</article>",
-      ].join("")
+  const education = data.education.map((item) =>
+    entry(
+      escapeHtml(item.institution),
+      item.period,
+      `<p class="org">${escapeHtml(item.degree)}</p>`
     )
-    .join("");
+  );
 
-  const competitions = data.competitions
-    .map((item) =>
-      [
-        '<article class="entry">',
-        `<div class="entry-head"><h3>${escapeHtml(item.name)}<span class="result">${escapeHtml(item.result)}</span></h3><span class="period">${escapeHtml(item.year)}</span></div>`,
-        `<p class="detail">${escapeHtml(item.description)}</p>`,
-        "</article>",
-      ].join("")
+  const competitions = data.competitions.map((item) =>
+    entry(
+      `${escapeHtml(item.name)}<span class="result">${escapeHtml(item.result)}</span>`,
+      item.year,
+      detail(item.description)
     )
-    .join("");
+  );
 
-  const achievements = data.achievements
-    .map((item) =>
-      [
-        '<article class="entry">',
-        `<div class="entry-head"><h3>${escapeHtml(item.title)}</h3><span class="period">${escapeHtml(item.period)}</span></div>`,
-        `<p class="detail">${escapeHtml(item.description)}</p>`,
-        bullets(item.highlights),
-        "</article>",
-      ].join("")
-    )
-    .join("");
+  const achievements = data.achievements.map((item) =>
+    entry(escapeHtml(item.title), item.period, detail(item.description), bullets(item.highlights))
+  );
 
   return `<!doctype html>
 <html lang="${HTML_LANG[locale]}">
@@ -115,10 +103,10 @@ html:lang(en) :is(h1,h2){letter-spacing:normal;}
 <p class="contact">${contact}</p>
 </header>
 <main>
-<section><h2>${labels.work}</h2>${work}</section>
-<section><h2>${labels.education}</h2>${education}</section>
-<section><h2>${labels.competitions}</h2>${competitions}</section>
-<section><h2>${labels.achievements}</h2>${achievements}</section>
+${section(labels.work, work)}
+${section(labels.education, education)}
+${section(labels.competitions, competitions)}
+${section(labels.achievements, achievements)}
 </main>
 </body>
 </html>`;

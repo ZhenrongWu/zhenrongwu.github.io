@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { pathToFileURL } from "node:url";
 import { routes, type RouteConfig } from "../src/data/routes.ts";
 import { DEFAULT_LOCALE, HTML_LANG, localeOfPath, pathWithoutLocale } from "../src/data/locale.ts";
 import {
@@ -12,6 +12,8 @@ import {
   type PageHead,
 } from "../src/data/seo.ts";
 import { homeStructuredData } from "../src/data/structuredData.ts";
+import { escapeHtml } from "./escape-html.ts";
+import { isDirectRun, rootDir } from "./project.ts";
 
 type HeadMeta = PageHead & { pathname: string; structuredData?: object };
 
@@ -23,15 +25,12 @@ const ROOT_ELEMENT = /<div id="root"><\/div>/;
 const LEADING_HOISTABLES = /^(?:<title>[\s\S]*?<\/title>|<meta\s[^>]*\/?>|<link\s[^>]*\/?>)+/;
 const INLINE_STYLE_ATTR = /\sstyle="[^"]*"/g;
 
-const escapeAttr = (value: string): string =>
-  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
 const escapeJson = (value: object): string =>
   JSON.stringify(value).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
 
 const renderTag = ({ tag, attrs }: HeadTag): string => {
   const rendered = Object.entries(attrs).map(
-    ([name, value]) => `${name.toLowerCase()}="${escapeAttr(value)}"`
+    ([name, value]) => `${name.toLowerCase()}="${escapeHtml(value)}"`
   );
   return `    <${tag} ${rendered.join(" ")} ${STATIC_SEO_ATTR} />`;
 };
@@ -46,6 +45,19 @@ const replaceOnce = (
   return html.replace(pattern, () => replacement);
 };
 
+const splitAround = (
+  html: string,
+  pattern: RegExp,
+  missing: string
+): { before: string; after: string } => {
+  const match = pattern.exec(html);
+  if (!match) throw new Error(missing);
+  return {
+    before: html.slice(0, match.index).trimEnd(),
+    after: html.slice(match.index + match[0].length),
+  };
+};
+
 export function applyRouteHead(html: string, route: HeadMeta): string {
   const { pathname, structuredData, ...page } = route;
   let output = replaceOnce(
@@ -57,23 +69,28 @@ export function applyRouteHead(html: string, route: HeadMeta): string {
   output = replaceOnce(
     output,
     /<title>[\s\S]*?<\/title>/,
-    `<title ${STATIC_SEO_ATTR}>${escapeAttr(fullTitle(page.title))}</title>`,
+    `<title ${STATIC_SEO_ATTR}>${escapeHtml(fullTitle(page.title))}</title>`,
     "index.html 找不到 <title>，無法注入路由 SEO 標籤"
   );
   if (page.noIndex) {
-    output = replaceOnce(
+    const { before, after } = splitAround(
       output,
-      /\s*<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/,
-      "",
+      /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/,
       "index.html 找不到 robots meta，無法標記 404 為 noindex"
     );
+    output = `${before}${after}`;
   }
 
   const tags = headTags(pathname, page).map(renderTag);
   if (structuredData) {
     tags.push(`    <script type="application/ld+json">${escapeJson(structuredData)}</script>`);
   }
-  return output.replace(/\s*<\/head>/, () => `\n${tags.join("\n")}\n  </head>`);
+  const { before, after } = splitAround(
+    output,
+    /<\/head>/,
+    "index.html 找不到 </head>，無法注入路由 SEO 標籤"
+  );
+  return `${before}\n${tags.join("\n")}\n  </head>${after}`;
 }
 
 export const stripHoistables = (markup: string): string => markup.replace(LEADING_HOISTABLES, "");
@@ -129,11 +146,7 @@ export async function createSpaFallback(
   return written;
 }
 
-const isDirectRun =
-  process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
-
-if (isDirectRun) {
-  const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+if (isDirectRun(import.meta.url)) {
   const entry = path.join(rootDir, "build-ssr", "entry-server.js");
   if (!fs.existsSync(entry)) {
     throw new Error(`找不到 ${entry}，請先執行 vite build --ssr`);

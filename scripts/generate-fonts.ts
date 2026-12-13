@@ -1,9 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import subsetFont from "subset-font";
+import { isDirectRun, rootDir } from "./project.ts";
 
-const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceUrl =
   "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf";
 const fontDir = path.join(rootDir, "src/assets/fonts");
@@ -49,10 +48,7 @@ export async function generateFonts(): Promise<{ files: string[]; chars: number 
   return { files, chars: new Set(text).size };
 }
 
-const isDirectRun =
-  process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
-
-if (isDirectRun) {
+if (isDirectRun(import.meta.url)) {
   const { files, chars } = await generateFonts();
   const sizes = files.map(
     (file) => `${path.relative(rootDir, file)} ${Math.round(fs.statSync(file).size / 1024)} KB`

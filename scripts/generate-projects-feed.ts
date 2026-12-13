@@ -3,8 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Project } from "../src/data/projects.ts";
 import { SITE_URL } from "../src/data/seo.ts";
-
-const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+import { isDirectRun, rootDir } from "./project.ts";
 
 /** 輸出到 build/ 的位置；devherohub.com 建置時會讀 `${SITE_URL}/projects.json`。 */
 export const FEED_FILE = "projects.json";
@@ -38,10 +37,7 @@ export function generateProjectsFeed(buildDir: string, list: Project[]): string 
   return target;
 }
 
-const isDirectRun =
-  process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
-
-if (isDirectRun) {
+if (isDirectRun(import.meta.url)) {
   const { registerHooks } = await import("node:module");
   // projects.ts 以 import 引入圖片；Node 本身不會處理 .webp，這裡改成回傳圖片路徑
   registerHooks({

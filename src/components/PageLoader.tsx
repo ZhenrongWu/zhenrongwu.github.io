@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useMessages } from "../hooks/useLocale";
+import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 
 const TICK_MS = 80;
 const CEILING = 92;
@@ -16,22 +17,6 @@ const nextProgress = (current: number): number => {
   const remaining = CEILING - current;
   const step = Math.max(0.4, remaining * 0.12);
   return Math.min(CEILING, current + step);
-};
-
-const usePrefersReducedMotion = (): boolean => {
-  const [reduceMotion, setReduceMotion] = useState(
-    () =>
-      typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduceMotion(mq.matches);
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  return reduceMotion;
 };
 
 const PageLoader = ({ active }: PageLoaderProps) => {

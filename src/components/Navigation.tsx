@@ -1,7 +1,8 @@
-import { useState, useRef, useEffect } from "react";
+import { useRef, useState } from "react";
 import { Navbar, Container, Nav } from "react-bootstrap";
 import { Link, useLocation } from "react-router-dom";
 import { localePath, pathWithoutLocale } from "../data/locale";
+import { useDismiss } from "../hooks/useDismiss";
 import { useLocale, useMessages } from "../hooks/useLocale";
 import { isActivePath } from "../utils/isActivePath";
 import LanguageMenu from "./LanguageMenu";
@@ -15,23 +16,12 @@ const Navigation = () => {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const collapse = () => setIsExpanded(false);
 
-  useEffect(() => {
-    if (!isExpanded) return undefined;
-    const handleClickOutside = (event: MouseEvent) => {
-      if (!navbarRef.current?.contains(event.target as Node)) setIsExpanded(false);
-    };
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      setIsExpanded(false);
-      toggleRef.current?.focus();
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isExpanded]);
+  useDismiss({
+    isOpen: isExpanded,
+    containerRef: navbarRef,
+    triggerRef: toggleRef,
+    setIsOpen: setIsExpanded,
+  });
 
   const navLinks = [
     { path: "/", label: nav.home },

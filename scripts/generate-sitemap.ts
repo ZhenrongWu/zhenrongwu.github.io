@@ -2,16 +2,16 @@ import { SitemapStream, streamToPromise } from "sitemap";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { routes } from "../src/data/routes.ts";
+import { SITE_URL } from "../src/data/seo.ts";
+import { rootDir } from "./project.ts";
 
-const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const hostname = "https://zhenrongwu.github.io";
+const GIT = "/usr/bin/git";
 const today = new Date().toISOString().slice(0, 10);
 
 const lastModified = (files: string[]): string => {
   try {
-    const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...files], {
+    const out = execFileSync(GIT, ["log", "-1", "--format=%cs", "--", ...files], {
       cwd: rootDir,
       encoding: "utf8",
     }).trim();
@@ -21,7 +21,7 @@ const lastModified = (files: string[]): string => {
   }
 };
 
-const sitemap = new SitemapStream({ hostname });
+const sitemap = new SitemapStream({ hostname: SITE_URL });
 
 for (const route of routes) {
   sitemap.write({

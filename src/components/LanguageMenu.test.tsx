@@ -34,4 +34,15 @@ describe("LanguageMenu", () => {
     expect(button).toHaveAttribute("aria-expanded", "false");
     expect(button).toHaveFocus();
   });
+
+  it("點選單外面時收合，點選單裡面時保持展開", async () => {
+    const user = userEvent.setup();
+    renderAt("/");
+    const button = screen.getByRole("button", { name: "語言" });
+    await user.click(button);
+    await user.click(screen.getByText("中文"));
+    expect(button).toHaveAttribute("aria-expanded", "true");
+    await user.click(document.body);
+    expect(button).toHaveAttribute("aria-expanded", "false");
+  });
 });

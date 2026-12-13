@@ -1,45 +1,37 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
+import { longestByLength, longestByWidth } from "../utils/longestText";
+import { nextTypingStep, type TypingSpeeds, type TypingState } from "../utils/typingStep";
 
-type TypingEffectProps = {
+type TypingEffectProps = Partial<TypingSpeeds> & {
   sequence: readonly string[];
-  typingSpeed?: number;
-  deletingSpeed?: number;
-  delayBetween?: number;
-  delayBeforeType?: number;
   className?: string;
 };
 
-const createSequenceKey = (sequence: readonly string[]) => JSON.stringify(sequence);
-
-const getLongestTextByLength = (sequence: readonly string[]): string =>
-  sequence.reduce(
-    (longest, text) => (text.length >= longest.length ? text : longest),
-    sequence[0] ?? ""
-  );
-
-const getLongestTextByWidth = (
-  sequence: readonly string[],
-  referenceElement: HTMLElement | null
+const useLongestText = (
+  texts: readonly string[],
+  containerRef: RefObject<HTMLElement | null>
 ): string => {
-  const first = sequence[0];
-  if (!referenceElement || typeof window === "undefined" || first === undefined) {
-    return getLongestTextByLength(sequence);
-  }
+  const [longestText, setLongestText] = useState(() => longestByLength(texts));
 
-  const { fontWeight, fontSize, fontFamily } = window.getComputedStyle(referenceElement);
-  const context = document.createElement("canvas").getContext("2d");
+  useLayoutEffect(() => {
+    let isActive = true;
+    const update = () => {
+      if (!isActive || !containerRef.current || !texts.length) return;
+      setLongestText(longestByWidth(texts, containerRef.current));
+    };
 
-  if (!context) {
-    return getLongestTextByLength(sequence);
-  }
+    update();
+    window.addEventListener("resize", update);
+    void document.fonts?.ready.then(update);
 
-  context.font = `${fontWeight} ${fontSize} ${fontFamily}`;
+    return () => {
+      isActive = false;
+      window.removeEventListener("resize", update);
+    };
+  }, [texts, containerRef]);
 
-  return sequence.reduce((longest, text) => {
-    const textWidth = context.measureText(text).width;
-    const longestWidth = context.measureText(longest).width;
-    return textWidth > longestWidth ? text : longest;
-  }, first);
+  return longestText;
 };
 
 const TypingEffect = ({
@@ -51,110 +43,40 @@ const TypingEffect = ({
   className = "",
 }: TypingEffectProps) => {
   const containerRef = useRef<HTMLSpanElement>(null);
-  const elementRef = useRef<HTMLSpanElement>(null);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const sequenceRef = useRef(sequence);
-  const [reduceMotion, setReduceMotion] = useState(false);
-  const [longestText, setLongestText] = useState(() => getLongestTextByLength(sequence));
+  const textRef = useRef<HTMLSpanElement>(null);
+  const sequenceKey = JSON.stringify(sequence);
+  const texts = useMemo(() => JSON.parse(sequenceKey) as string[], [sequenceKey]);
+  const reduceMotion = usePrefersReducedMotion();
 
-  const sequenceKey = createSequenceKey(sequence);
+  const longestText = useLongestText(texts, containerRef);
 
   useLayoutEffect(() => {
-    sequenceRef.current = sequence;
-  });
+    const first = texts[0];
+    if (first === undefined || !textRef.current) return;
+    textRef.current.textContent = first;
+  }, [texts, reduceMotion]);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduceMotion(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  useLayoutEffect(() => {
-    let isActive = true;
-
-    const updateLongestText = () => {
-      const items = sequenceRef.current;
-      if (!isActive || !containerRef.current || !items.length) return;
-      setLongestText(getLongestTextByWidth(items, containerRef.current));
-    };
-
-    updateLongestText();
-    window.addEventListener("resize", updateLongestText);
-
-    if (typeof document !== "undefined" && document.fonts) {
-      document.fonts.ready.then(updateLongestText);
-    }
-
-    return () => {
-      isActive = false;
-      window.removeEventListener("resize", updateLongestText);
-    };
-  }, [sequenceKey]);
-
-  useLayoutEffect(() => {
-    const first = sequenceRef.current[0];
-    if (first === undefined || !elementRef.current) return;
-    elementRef.current.textContent = first;
-  }, [sequenceKey, reduceMotion]);
-
-  useEffect(() => {
-    const first = sequenceRef.current[0];
+    const first = texts[0];
     if (first === undefined || reduceMotion) return undefined;
 
-    let isMounted = true;
-    let sequenceIndex = 0;
-    let currentText = first;
-    let isDeleting = false;
-
-    const clearTimer = () => {
-      if (timerRef.current) {
-        clearTimeout(timerRef.current);
-        timerRef.current = null;
-      }
-    };
-
-    const schedule = (delay: number) => {
-      if (!isMounted) return;
-      clearTimer();
-      timerRef.current = setTimeout(tick, delay);
-    };
+    const speeds = { typingSpeed, deletingSpeed, delayBetween, delayBeforeType };
+    let state: TypingState = { index: 0, text: first, isDeleting: false };
+    let timer: ReturnType<typeof setTimeout>;
 
     const tick = () => {
-      if (!isMounted || !elementRef.current) return;
-
-      const fullText = sequenceRef.current[sequenceIndex] ?? "";
-
-      currentText = isDeleting
-        ? fullText.substring(0, currentText.length - 1)
-        : fullText.substring(0, currentText.length + 1);
-
-      elementRef.current.textContent = currentText;
-
-      let nextSpeed = isDeleting ? deletingSpeed : typingSpeed;
-
-      if (!isDeleting && currentText === fullText) {
-        nextSpeed = delayBetween;
-        isDeleting = true;
-      } else if (isDeleting && currentText === "") {
-        isDeleting = false;
-        sequenceIndex = (sequenceIndex + 1) % sequenceRef.current.length;
-        nextSpeed = delayBeforeType;
-      }
-
-      schedule(nextSpeed);
+      if (!textRef.current) return;
+      const next = nextTypingStep(state, texts, speeds);
+      state = next.state;
+      textRef.current.textContent = state.text;
+      timer = setTimeout(tick, next.delay);
     };
 
-    schedule(delayBetween);
+    timer = setTimeout(tick, delayBetween);
+    return () => clearTimeout(timer);
+  }, [texts, typingSpeed, deletingSpeed, delayBetween, delayBeforeType, reduceMotion]);
 
-    return () => {
-      isMounted = false;
-      clearTimer();
-    };
-  }, [sequenceKey, typingSpeed, deletingSpeed, delayBetween, delayBeforeType, reduceMotion]);
-
-  if (!sequence.length) {
+  if (!texts.length) {
     return null;
   }
 
@@ -165,7 +87,7 @@ const TypingEffect = ({
         <span className="typing-effect-sizer-cursor" aria-hidden="true" />
       </span>
       <span className="typing-effect-overlay">
-        <span ref={elementRef} className="typing-effect-text" />
+        <span ref={textRef} className="typing-effect-text" />
         {!reduceMotion && <span className="typing-effect-cursor" aria-hidden="true" />}
       </span>
     </span>

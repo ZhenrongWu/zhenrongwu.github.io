@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { BiArrowToTop } from "react-icons/bi";
 import { useMessages } from "../hooks/useLocale";
+import { prefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 
 const SHOW_AFTER_PX = 300;
 
@@ -16,8 +17,7 @@ const ScrollToTop = () => {
   }, []);
 
   const scrollToTop = () => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "instant" : "smooth" });
   };
 
   return (

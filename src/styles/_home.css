@@ -89,7 +89,6 @@
 .home-paragraph {
   line-height: 1.75;
   text-align: justify;
-  text-justify: inter-ideograph;
 }
 
 html:lang(en) .home-paragraph {
