@@ -124,7 +124,7 @@ export const resumeData: ResumeData = {
       ],
     },
     {
-      position: "Unity 工程師 (遠端工作)",
+      position: "Unity 工程師 (混合辦公)",
       company: "Nobollel Inc.",
       location: "台灣, 高雄市",
       period: "2022.08 - 2024.01",

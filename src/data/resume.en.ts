@@ -89,7 +89,7 @@ export const resumeDataEn: ResumeData = {
       ],
     },
     {
-      position: "Unity Engineer (Remote)",
+      position: "Unity Engineer (Hybrid)",
       company: "Nobollel Inc.",
       location: "Kaohsiung, Taiwan",
       period: "2022.08 - 2024.01",
