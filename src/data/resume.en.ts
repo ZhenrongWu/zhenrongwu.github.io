@@ -209,7 +209,12 @@ export const resumeDataEn: ResumeData = {
       title: "Finished a Half Marathon",
       period: "2026.04",
       description: "2026 ZEPRO RUN National Half Marathon, Kaohsiung",
-      highlights: ["My first half marathon", "Completed the 21 km race"],
+      highlights: [
+        "My first half marathon",
+        "Completed the 21 km race",
+        "Pushed through fatigue to the finish line",
+        "Stayed focused on my own pace",
+      ],
     },
     {
       title: "Visiting Former Coworkers in Japan",
@@ -240,6 +245,8 @@ export const resumeDataEn: ResumeData = {
       highlights: [
         "My first open-water swim event",
         "Crossed the lake, a distance of about 3,000 m",
+        "Dared to try something I had never done",
+        "Enjoyed sharing the experience with friends",
       ],
     },
     {
