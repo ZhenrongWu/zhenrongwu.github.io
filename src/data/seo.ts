@@ -12,8 +12,8 @@ import {
 export const SITE_NAME = "ZHENRONG WU";
 export const SITE_URL = "https://zhenrongwu.github.io";
 export const DEFAULT_DESCRIPTIONS: Record<Locale, string> = {
-  zh: "吳振榮的個人網站，展示網頁開發、遊戲開發專案、技能與專業經歷。專注於前端技術、React、互動設計與數位產品開發。",
-  en: "The personal website of Zhenrong Wu, featuring web and game development projects, skills and professional experience, with a focus on front-end technologies, React, interaction design and digital products.",
+  zh: "吳振榮的個人網站，展示作品集、技能與專業經歷。專注於軟體架構設計，善用合適的工具解決問題，開發經驗橫跨無人機模擬器、遊戲、網頁與企業系統。",
+  en: "The personal website of Zhenrong Wu: portfolio, skills and professional experience. Focused on software architecture and choosing the right tools for each problem, across drone simulators, games, web applications and enterprise systems.",
 };
 export const NOT_FOUND_TITLES: Record<Locale, string> = {
   zh: "找不到頁面",

@@ -17,7 +17,7 @@
 
       例子:
         | 網址       | 標題                | 摘要                                                                                                         | 正式網址                               |
-        | /          | ZHENRONG WU         | 吳振榮的個人網站，展示網頁開發、遊戲開發專案、技能與專業經歷。專注於前端技術、React、互動設計與數位產品開發。 | https://zhenrongwu.github.io/          |
+        | /          | ZHENRONG WU         | 吳振榮的個人網站，展示作品集、技能與專業經歷。專注於軟體架構設計，善用合適的工具解決問題，開發經驗橫跨無人機模擬器、遊戲、網頁與企業系統。 | https://zhenrongwu.github.io/          |
         | /about     | 關於我 \| ZHENRONG WU | 認識吳振榮：軟體設計師的專業簡介、接觸過的技能、常用工具與興趣。                                       | https://zhenrongwu.github.io/about     |
         | /portfolio | 作品集 \| ZHENRONG WU | 吳振榮的作品集：網頁開發、遊戲開發與自動化工具專案，包含使用技術與作品連結。                                 | https://zhenrongwu.github.io/portfolio |
         | /resume    | 履歷 \| ZHENRONG WU   | 吳振榮的履歷：學歷、工作經歷、專案經驗與技能，並可下載 PDF 版本。                                             | https://zhenrongwu.github.io/resume    |
