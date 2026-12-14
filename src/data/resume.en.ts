@@ -25,10 +25,9 @@ export const resumeDataEn: ResumeData = {
       period: "2026.05 - Present",
       responsibilities: [
         "Develop drone simulator software with Unity and C#",
-        "Maintain the existing VR version for HTC and Meta headsets, fixing issues and optimizing performance",
+        "Optimize simulator performance and fix bugs, including the VR version for HTC and Meta headsets",
         "Discuss requirements with the PM and clarify feature specifications",
         "Handle application packaging, release and version updates",
-        "Optimize simulator performance and fix bugs",
         "Onboard new team members to the project",
       ],
     },
