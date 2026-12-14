@@ -64,7 +64,7 @@ export const resumeData: ResumeData = {
       period: "2026.05 - 現在",
       responsibilities: [
         "使用 Unity 與 C# 開發無人機模擬器軟體",
-        "優化模擬器效能並修正 Bug，包含 HTC 與 Meta 頭戴裝置的 VR 版本",
+        "優化模擬器 PC、手機與 VR 版本（HTC、Meta）的效能並修正 Bug",
         "跟 PM 討論需求，釐清功能規格",
         "負責應用程式打包、上架與版本更新",
         "帶領同專案的新人上手專案開發",
