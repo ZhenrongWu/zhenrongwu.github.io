@@ -14,6 +14,7 @@ import p13Img from "../assets/images/p13.webp";
 import p14Img from "../assets/images/p14.webp";
 import p15Img from "../assets/images/p15.webp";
 import p16Img from "../assets/images/p16.webp";
+import p17Img from "../assets/images/p17.webp";
 export type ProjectImage = {
   src: string;
   width: number;
@@ -259,5 +260,16 @@ export const projects: Project[] = [
       "Git",
     ],
     url: "https://taiwan-on-foot.netlify.app/",
+  },
+  {
+    id: 17,
+    title: "591Lens 租屋濾鏡",
+    category: "網頁應用",
+    description:
+      "讓 591 租屋列表更乾淨好找的 Chrome 擴充功能：隱藏同一間房被重複刊登的物件、標記不喜歡與看過的物件，並標示屋主、代理人或仲介。所有處理都在瀏覽器本機完成，以 BDD 流程開發。",
+    image: { src: p17Img, width: 1500, height: 680 },
+    date: "2026年12月",
+    tags: ["JavaScript", "CSS", "Chrome Extension", "Manifest V3", "Playwright", "BDD", "Git"],
+    url: "https://chromewebstore.google.com/detail/591lens/aondcnjadhljhpopdfpbplpkdbkkonco?hl=zh-TW",
   },
 ];
