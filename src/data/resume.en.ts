@@ -26,6 +26,8 @@ export const resumeDataEn: ResumeData = {
       responsibilities: [
         "Develop drone simulator software with Unity and C#",
         "Optimize performance and fix bugs across the PC, mobile and VR (HTC, Meta) versions of the simulator",
+        "Resolve SonarQube findings: fixed 240 bugs, reviewed 14 security hotspots and added tests that raised coverage from 59.8% to 92.2%, passing the Quality Gate with A ratings on all four measures",
+        "Address 168 app-side findings from an MDASH source code scan, fixing 154 (including 6 critical and 27 high) and documenting the reasons and risks for the rest",
         "Discuss requirements with the PM and clarify feature specifications",
         "Handle application packaging, release and version updates",
         "Onboard new team members to the project",
