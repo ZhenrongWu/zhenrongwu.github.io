@@ -263,7 +263,7 @@ export const projects: Project[] = [
   },
   {
     id: 17,
-    title: "591Lens 租屋濾鏡",
+    title: "591 租屋濾鏡",
     category: "網頁應用",
     description:
       "讓 591 租屋列表更乾淨好找的 Chrome 擴充功能：隱藏同一間房被重複刊登的物件、標記不喜歡與看過的物件，並標示屋主、代理人或仲介。所有處理都在瀏覽器本機完成，以 BDD 流程開發。",
