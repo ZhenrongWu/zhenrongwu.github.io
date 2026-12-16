@@ -65,7 +65,7 @@ export const resumeData: ResumeData = {
       responsibilities: [
         "使用 Unity 與 C# 開發無人機模擬器軟體",
         "優化模擬器 PC、手機與 VR 版本（HTC、Meta）的效能並修正 Bug",
-        "處理 SonarQube 源碼掃描，修正 240 個 Bug、審查 14 個安全熱點，並補寫測試讓覆蓋率由 59.8% 提升到 92.2%，四項評等皆為 A 並通過 Quality Gate",
+        "處理 SonarQube 源碼掃描，修正 240 個 Bug、審查 14 個安全熱點，並補寫測試讓覆蓋率由 59.8% 提升到 92.6%，四項評等皆為 A 並通過 Quality Gate",
         "處理 MDASH 源碼掃描 App 端的 168 項弱點，修正 154 項（含 Critical 6 項、High 27 項），其餘項目整理不修正的原因與風險說明",
         "跟 PM 討論需求，釐清功能規格",
         "負責應用程式打包、上架與版本更新",
