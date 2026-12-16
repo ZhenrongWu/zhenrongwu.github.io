@@ -73,6 +73,11 @@ describe("validateResumePdf", () => {
     expect(validateResumePdf(pdf, "・")).toHaveLength(1);
   });
 
+  it("不顯示的格式字元不必出現在文字層", () => {
+    const pdf = buildPdf(buildTtf(952), cmapWith("<0173> <5433>\n<01e5> <632F>"));
+    expect(validateResumePdf(pdf, "吳⁠振​")).toEqual([]);
+  });
+
   it("偵測文字層缺少的必要字元", () => {
     const pdf = buildPdf(buildTtf(952), cmapWith("<0173> <632F>"));
     const problems = validateResumePdf(pdf, "吳振");

@@ -126,7 +126,9 @@ function findMissingCharacters(
     const normalized = ch.normalize("NFKC");
     return normalized !== ch && [...normalized].every((c) => coveredUnicodes.has(codePointOf(c)));
   };
-  return [...new Set(requiredText)].filter((ch) => codePointOf(ch) > 0x7e && !isCovered(ch));
+  return [...new Set(requiredText)].filter(
+    (ch) => codePointOf(ch) > 0x7e && !/\p{Cf}/u.test(ch) && !isCovered(ch)
+  );
 }
 
 export function validateResumePdf(

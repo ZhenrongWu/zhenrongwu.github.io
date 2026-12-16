@@ -26,7 +26,7 @@ export const resumeDataEn: ResumeData = {
       responsibilities: [
         "Develop drone simulator software with Unity and C#",
         "Optimize performance and fix bugs across the PC, mobile and VR (HTC, Meta) versions of the simulator",
-        "Fix 240 bugs flagged by SonarQube, cut code smells from 1,205 to 6 and raise test coverage to 92.6%",
+        "Fix 240 bugs flagged by SonarQube, cut code smells from\u00A01,205\u00A0to\u00A06 and raise test coverage to 92.6%",
         "Discuss requirements with the PM and clarify feature specifications",
         "Handle application packaging, release and version updates",
         "Onboard new team members to the project",
