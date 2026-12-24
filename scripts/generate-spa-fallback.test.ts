@@ -143,7 +143,9 @@ const fakeRender = async (url: string): Promise<string> =>
 describe("createSpaFallback", () => {
   it("子頁面輸出 <route>.html、各語言首頁輸出 index.html，讓 GitHub Pages 回 200 且不轉址", async () => {
     const written = await createSpaFallback(tmpDir, fakeRender, routes);
-    expect(written.map((file) => path.relative(tmpDir, file)).sort()).toEqual(
+    expect(
+      written.map((file) => path.relative(tmpDir, file).split(path.sep).join("/")).sort()
+    ).toEqual(
       [
         "404.html",
         "index.html",

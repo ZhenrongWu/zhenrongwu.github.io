@@ -6,7 +6,7 @@ import { routes } from "../src/data/routes.ts";
 import { SITE_URL } from "../src/data/seo.ts";
 import { rootDir } from "./project.ts";
 
-const GIT = "/usr/bin/git";
+const GIT = process.platform === "win32" ? "C:/Program Files/Git/cmd/git.exe" : "/usr/bin/git";
 const today = new Date().toISOString().slice(0, 10);
 
 const lastModified = (files: string[]): string => {

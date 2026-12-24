@@ -53,6 +53,7 @@ npm run sonar:down
 - 建置時以 React 的 `prerenderToNodeStream` 預先產生每頁內容（`src/entry-server.tsx`），不執行 JavaScript 的爬蟲也讀得到；瀏覽器端不做 hydration，先載入目前頁面再重新渲染，因為 CSP 會擋下 HTML 裡的 `style` 屬性，hydration 又不會補回
 - 每頁的標題、摘要、正式網址由 `scripts/generate-spa-fallback.ts` 寫進 HTML；各語言的首頁另有 `Person` 與 `WebSite` 結構化資料
 - 分享預覽圖由 `npm run generate-og-image` 產生（1200×630），中文 `og-image.jpg`、英文 `og-image-en.jpg`，改到名字、職稱或個人照時要重新執行
+- sitemap 的最後更新日期取自各頁原始檔最後一次 commit。`scripts/generate-sitemap.ts` 使用固定的 git 路徑，不從 `PATH` 尋找：macOS 與 Linux 是 `/usr/bin/git`，Windows 是 Git for Windows 的預設安裝位置；讀不到 git 時會填當天日期
 
 ## 安全性
 
