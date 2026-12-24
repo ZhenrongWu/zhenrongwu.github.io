@@ -14,7 +14,7 @@ const SkillSection = ({ title, items }: { title: string; items: IconItem[] }) =>
       {items.map((item) => (
         <Col xs={4} sm={3} lg={2} key={item.name}>
           <div className="skill-card hover-card" style={{ backgroundColor: `${item.color}10` }}>
-            <div className="skill-card-icon" style={{ color: item.color }}>
+            <div className="skill-card-icon" style={{ color: item.color }} aria-hidden="true">
               <item.icon />
             </div>
             <p>{item.name}</p>
@@ -57,7 +57,7 @@ const About = () => {
           {hobbies.map(({ id, icon: Icon, color }) => (
             <Col xs={4} key={id}>
               <div className="hobby-card hover-card">
-                <div className="hobby-card-icon" style={{ color }}>
+                <div className="hobby-card-icon" style={{ color }} aria-hidden="true">
                   <Icon />
                 </div>
                 <h3 className="h5 mb-0">{about.hobbies[id]}</h3>
