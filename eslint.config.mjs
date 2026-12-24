@@ -1,3 +1,4 @@
+import { fixupPluginRules } from "@eslint/compat";
 import js from "@eslint/js";
 import globals from "globals";
 import tseslint from "typescript-eslint";
@@ -36,7 +37,11 @@ export default tseslint.config(
   },
   {
     files: ["src/**/*.{ts,tsx}"],
-    plugins: { react, "react-hooks": reactHooks, "react-refresh": reactRefresh },
+    plugins: {
+      react: fixupPluginRules(react),
+      "react-hooks": reactHooks,
+      "react-refresh": reactRefresh,
+    },
     settings: { react: { version: "detect" } },
     rules: {
       ...react.configs.flat.recommended.rules,
