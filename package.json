@@ -69,6 +69,7 @@
   },
   "overrides": {
     "@sonar/scan": {
+      "axios": "^1.22.0",
       "node-forge": "^1.4.4"
     },
     "@typescript-eslint/typescript-estree": {
