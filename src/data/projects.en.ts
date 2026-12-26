@@ -110,6 +110,13 @@ export const projectsEn: Record<number, ProjectTranslation> = {
       "A Chrome extension that makes 591 rental listings cleaner and easier to browse. It hides duplicate listings for the same home, marks the listings you dislike or have viewed, and labels whether each one was posted by the owner, a property manager or an agent. Everything runs locally in the browser. Built with a BDD workflow.",
     url: "https://chromewebstore.google.com/detail/591lens/aondcnjadhljhpopdfpbplpkdbkkonco?hl=en",
   },
+  18: {
+    title: "GPX Art",
+    category: "App development",
+    description:
+      "An Android app for tracing GPX shapes on real streets. Import a route or sketch one that snaps to the roads, then follow vibration and voice alerts. Available in five languages. Built with a BDD workflow.",
+    url: "https://play.google.com/store/apps/details?id=com.devherohub.gpx_art&hl=en",
+  },
 };
 
 export const tagsEn: Record<string, string> = { "綠界 ECPay": "ECPay" };

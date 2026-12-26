@@ -15,6 +15,7 @@ import p14Img from "../assets/images/p14.webp";
 import p15Img from "../assets/images/p15.webp";
 import p16Img from "../assets/images/p16.webp";
 import p17Img from "../assets/images/p17.webp";
+import p18Img from "../assets/images/p18.webp";
 export type ProjectImage = {
   src: string;
   width: number;
@@ -271,5 +272,26 @@ export const projects: Project[] = [
     date: "2026年12月",
     tags: ["JavaScript", "CSS", "Chrome Extension", "Manifest V3", "Playwright", "BDD", "Git"],
     url: "https://chromewebstore.google.com/detail/591lens/aondcnjadhljhpopdfpbplpkdbkkonco?hl=zh-TW",
+  },
+  {
+    id: 18,
+    title: "GPX 圖形導航",
+    category: "App 開發",
+    description:
+      "帶你在真實街道上走出 GPX 圖形的 Android App：可以匯入路線，或手繪圖形自動貼齊道路，用震動和語音提醒轉彎與偏離，並計算圖形完成度。支援五種語言，以 BDD 流程開發。",
+    image: { src: p18Img, width: 1500, height: 680 },
+    date: "2026年12月",
+    tags: [
+      "Flutter",
+      "Dart",
+      "OpenStreetMap",
+      "Overpass API",
+      "GPX",
+      "Google Play",
+      "GitHub Actions",
+      "BDD",
+      "Git",
+    ],
+    url: "https://play.google.com/store/apps/details?id=com.devherohub.gpx_art&hl=zh-TW",
   },
 ];
