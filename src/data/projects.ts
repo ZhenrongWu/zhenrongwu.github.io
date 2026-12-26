@@ -222,7 +222,7 @@ export const projects: Project[] = [
     title: "無人機航線規劃",
     category: "網頁開發",
     description:
-      "規劃無人機航線並即時做空域檢核，依操作人身分顯示「可以飛、需要申請、不能飛」三種燈號；檢查限航區、離地高度與日出日落時段，並畫出航線剖面圖。以 BDD 流程開發。",
+      "規劃無人機航線並即時做空域檢核，依操作人身分顯示「可以飛、需要申請、不能飛」三種燈號；檢查限航區、離地高度與日出日落時段，並畫出航線剖面圖。",
     image: { src: p15Img, width: 1500, height: 680 },
     date: "2026年10月",
     tags: [
@@ -267,7 +267,7 @@ export const projects: Project[] = [
     title: "591 租屋濾鏡",
     category: "網頁應用",
     description:
-      "讓 591 租屋列表更乾淨好找的 Chrome 擴充功能：隱藏同一間房被重複刊登的物件、標記不喜歡與看過的物件，並標示屋主、代理人或仲介。所有處理都在瀏覽器本機完成，以 BDD 流程開發。",
+      "讓 591 租屋列表更乾淨好找的 Chrome 擴充功能：隱藏同一間房被重複刊登的物件、標記不喜歡與看過的物件，並標示屋主、代理人或仲介。所有處理都在瀏覽器本機完成。",
     image: { src: p17Img, width: 1500, height: 680 },
     date: "2026年12月",
     tags: ["JavaScript", "CSS", "Chrome Extension", "Manifest V3", "Playwright", "BDD", "Git"],
@@ -278,7 +278,7 @@ export const projects: Project[] = [
     title: "GPX 圖形導航",
     category: "App 開發",
     description:
-      "帶你在真實街道上走出 GPX 圖形的 Android App：可以匯入路線，或手繪圖形自動貼齊道路，用震動和語音提醒轉彎與偏離，並計算圖形完成度。支援五種語言，以 BDD 流程開發。",
+      "帶你在真實街道上走出 GPX 圖形的 Android App：可以匯入路線，或手繪圖形自動貼齊道路，用震動和語音提醒轉彎與偏離，並計算圖形完成度。支援五種語言。",
     image: { src: p18Img, width: 1500, height: 680 },
     date: "2026年12月",
     tags: [

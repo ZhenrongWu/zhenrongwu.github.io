@@ -95,7 +95,7 @@ export const projectsEn: Record<number, ProjectTranslation> = {
     title: "Drone Route Planner",
     category: "Web development",
     description:
-      'Plan drone routes with real-time airspace checks, showing a green, amber or red light for "can fly", "needs a permit" or "cannot fly" based on the operator\'s status. It checks restricted zones, height above ground and sunrise and sunset times, and draws an elevation profile of the route. Built with a BDD workflow.',
+      'Plan drone routes with real-time airspace checks, showing a green, amber or red light for "can fly", "needs a permit" or "cannot fly" based on the operator\'s status. It checks restricted zones, height above ground and sunrise and sunset times, and draws an elevation profile of the route.',
   },
   16: {
     title: "One Step, One Island",
@@ -107,14 +107,14 @@ export const projectsEn: Record<number, ProjectTranslation> = {
     title: "591 Rental Filter",
     category: "Web app",
     description:
-      "A Chrome extension that makes 591 rental listings cleaner and easier to browse. It hides duplicate listings for the same home, marks the listings you dislike or have viewed, and labels whether each one was posted by the owner, a property manager or an agent. Everything runs locally in the browser. Built with a BDD workflow.",
+      "A Chrome extension that makes 591 rental listings cleaner and easier to browse. It hides duplicate listings for the same home, marks the listings you dislike or have viewed, and labels whether each one was posted by the owner, a property manager or an agent. Everything runs locally in the browser.",
     url: "https://chromewebstore.google.com/detail/591lens/aondcnjadhljhpopdfpbplpkdbkkonco?hl=en",
   },
   18: {
     title: "GPX Art",
     category: "App development",
     description:
-      "An Android app for tracing GPX shapes on real streets. Import a route or sketch one that snaps to the roads, then follow vibration and voice alerts. Available in five languages. Built with a BDD workflow.",
+      "An Android app for tracing GPX shapes on real streets. Import a route or sketch one that snaps to the roads, then follow vibration and voice alerts. Available in five languages.",
     url: "https://play.google.com/store/apps/details?id=com.devherohub.gpx_art&hl=en",
   },
 };
