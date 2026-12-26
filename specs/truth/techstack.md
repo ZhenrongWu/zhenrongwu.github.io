@@ -2,7 +2,7 @@
 
 | 類別     | 選用                                                     | 用途                                                                                             |
 | -------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| 語言     | TypeScript 6                                             | 前端程式、建置腳本、驗收測試                                                                     |
+| 語言     | TypeScript 7（`tsc`）；ESLint 透過 TypeScript 6 API 執行 | 前端程式、建置腳本、驗收測試                                                                     |
 | 前端框架 | React 19、React Router 7                                 | 單頁應用程式，路由為 `/`、`/about`、`/portfolio`、`/resume`，英文版在 `/en/` 底下                |
 | UI       | Bootstrap 5、React Bootstrap、framer-motion、react-icons | 版面、動畫、圖示                                                                                 |
 | 建置     | Vite 8                                                   | 打包；建置時注入 CSP、Cloudflare Web Analytics；SSR 建置 `src/entry-server.tsx` 預先產生各頁內容 |
